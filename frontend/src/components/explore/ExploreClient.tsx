@@ -8,7 +8,7 @@ import snapshot from "@/data/directory-snapshot.json";
 import { COUNTRY_FLAGS } from "@/lib/countryFlags";
 
 type LngLat = [number, number];
-const CENTROIDS = centroids as Record<string, LngLat>;
+const CENTROIDS = centroids as unknown as Record<string, LngLat>;
 const COUNTS = ((snapshot as any).by_country || {}) as Record<string, number>;
 const API = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/$/, "");
 
@@ -172,7 +172,7 @@ export default function ExploreClient() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const maplibregl = (await import("maplibre-gl")).default;
+      const maplibregl: any = (await import("maplibre-gl")).default;
       (window as any).__maplibregl = maplibregl;
       if (cancelled || !mapEl.current) return;
 
