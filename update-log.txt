@@ -65,3 +65,21 @@ Options related to fetching
                           check for forced-updates on all updated branches
     --[no-]set-upstream   set upstream for git pull/fetch
 
+[main 7de60da] Local changes from Sospana Sonke workstation
+ 2 files changed, 96 insertions(+), 15 deletions(-)
+ create mode 100644 9-SYNC-AND-PUSH.bat
+To https://github.com/Hexmagistus/sospana-sonke.git
+ ! [rejected]        main -> main (non-fast-forward)
+error: failed to push some refs to 'https://github.com/Hexmagistus/sospana-sonke.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+ 
+=== recent commits === 
+7de60da Local changes from Sospana Sonke workstation
+7b6ef4b Filter opportunities-snapshot endpoint to South African employers
+2aa5981 Update update-log.txt
+0e721df Update update-log.txt
+5029e43 Add Sospana Sonke Career Agent page and nav link
+0dcbe32 Merge branch 'main' of https://github.com/Hexmagistus/sospana-sonke
