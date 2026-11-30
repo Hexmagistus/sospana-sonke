@@ -13,7 +13,7 @@ from sqlalchemy import and_, case, func, or_
 from sqlalchemy.orm import Session, defer
 
 from app.core.config import settings
-from app.core.deps import get_current_user, require_admin
+from app.core.deps import get_current_user, get_current_user_optional, require_admin
 from app.core.http_cache import private_short_cache
 from app.core.rate_limit import limiter, user_or_ip_key
 from app.db.session import get_db
@@ -98,7 +98,7 @@ def list_companies(
     request: Request,
     response: Response,
     db: Session = Depends(get_db),
-    user: User = Depends(get_current_user),
+    user: User | None = Depends(get_current_user_optional),
     source_type: str | None = Query(default=None, max_length=20, description="Category, e.g. SOE, UNI, COLLEGE"),
     group: str | None = Query(default=None, max_length=20,
                               description="Explorer page group: universities, colleges, hospitals, ngos, government"),
@@ -106,7 +106,7 @@ def list_companies(
     q: str | None = Query(default=None, max_length=100, description="Search in name / JSE code"),
     ids: str | None = Query(default=None, max_length=8000, description="Comma-separated company ids"),
     active: bool | None = Query(default=None),
-    limit: int = Query(default=100, ge=1, le=5000),
+    limit: int = Query(default=100, ge=1, le=1500),
     offset: int = Query(default=0, ge=0),
 ):
     private_short_cache(response)
@@ -223,7 +223,7 @@ def directory_stats(request: Request, response: Response, db: Session = Depends(
 
 
 @router.get("/facets")
-def company_facets(db: Session = Depends(get_db), _: User = Depends(get_current_user)):
+def company_facets(db: Session = Depends(get_db), _: User | None = Depends(get_current_user_optional)):
     """Counts for the directory's country tabs and headline stats -- numbers
     only, no company rows -- so the page never needs the full list."""
     now = time.monotonic()
@@ -282,7 +282,7 @@ def company_facets(db: Session = Depends(get_db), _: User = Depends(get_current_
 
 @router.get("/surprise", response_model=CompanyResponse)
 @limiter.limit("60/hour", key_func=user_or_ip_key)
-def surprise_company(request: Request, db: Session = Depends(get_db), _: User = Depends(get_current_user)):
+def surprise_company(request: Request, db: Session = Depends(get_db), _: User | None = Depends(get_current_user_optional)):
     """One random employer with a careers link (the directory's "Surprise me")."""
     c = (db.query(Company).options(*_LIST_DEFER)
          .filter(Company.deleted_at.is_(None), Company.careers_url.isnot(None),
@@ -294,7 +294,7 @@ def surprise_company(request: Request, db: Session = Depends(get_db), _: User = 
 
 
 @router.get("/coverage", response_model=list[CoverageRow])
-def coverage_map(db: Session = Depends(get_db), _: User = Depends(get_current_user)):
+def coverage_map(db: Session = Depends(get_db), _: User | None = Depends(get_current_user_optional)):
     """Honest per-country/category rollup: how much of the directory is a
     verified working link vs. still pending verification vs. needs attention.
     Doubles as the team's own to-do list for filling gaps, not just a stat for
@@ -345,7 +345,7 @@ def coverage_map(db: Session = Depends(get_db), _: User = Depends(get_current_us
 @router.get("/trending", response_model=list[TrendingCompany])
 def trending_companies(
     db: Session = Depends(get_db),
-    _: User = Depends(get_current_user),
+    _: User | None = Depends(get_current_user_optional),
     days: int = Query(default=7, ge=1, le=90),
     limit: int = Query(default=50, le=200),
 ):
