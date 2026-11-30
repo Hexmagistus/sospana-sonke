@@ -257,10 +257,25 @@ export default function ExploreClient() {
           el.className = "ss-marker" + (c.count > 0 ? "" : " ss-marker-empty");
           el.innerHTML = `<span class="ss-marker-flag">${c.flag}</span>` + (c.count > 0 ? `<span class="ss-marker-count">${c.count}</span>` : "");
           el.title = `${c.name}: ${c.count} employers`;
+          el.dataset.count = String(c.count);
           el.addEventListener("click", (ev) => { ev.stopPropagation(); selectCountry(c.name); });
           const mk = new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat(ll).addTo(map);
           markersRef.current.push(mk);
         }
+        // Mobile declutter: at low zoom a small screen becomes a solid mass of pins,
+        // so show only the biggest-employer countries, revealing more as you zoom in.
+        const applyDensity = () => {
+          const z = map.getZoom();
+          const mobile = typeof window !== "undefined" && window.innerWidth <= 760;
+          const minCount = !mobile ? 0 : z >= 4 ? 0 : z >= 3 ? 30 : z >= 2 ? 90 : 160;
+          for (const mk of markersRef.current) {
+            const el = mk.getElement() as HTMLElement;
+            const cnt = Number(el.dataset.count || "0");
+            el.style.display = minCount === 0 || cnt >= minCount ? "" : "none";
+          }
+        };
+        map.on("zoom", applyDensity);
+        applyDensity();
         setReady(true);
       });
     })();
@@ -446,5 +461,7 @@ const CSS = `
   .ss-country-panel{right:12px;left:12px;width:auto;top:auto;bottom:70px;max-height:50vh}
   .ss-bottom{font-size:.72rem;gap:10px}
   .ss-bottom-note{display:none}
+  .ss-marker-flag{font-size:.95rem}
+  .ss-marker-count{font-size:.6rem;padding:1px 5px}
 }
 `;
