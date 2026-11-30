@@ -49,6 +49,13 @@ export default function ExploreClient() {
   const [category, setCategory] = useState("");
   const [search, setSearch] = useState("");
   const [leftOpen, setLeftOpen] = useState(true);
+  const [reviewSummary, setReviewSummary] = useState<{ average: number; count: number } | null>(null);
+  useEffect(() => {
+    fetch("/api/reviews", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d && typeof d.count === "number") setReviewSummary({ average: d.average || 0, count: d.count || 0 }); })
+      .catch(() => {});
+  }, []);
 
   const countryList = useMemo(() => {
     return Object.keys(COUNTS)
@@ -365,6 +372,11 @@ export default function ExploreClient() {
         <div><strong>{totals.countries}</strong> countries</div>
         <div><strong>{totals.employers.toLocaleString()}</strong> employers tracked</div>
         <div><strong>6</strong> continents</div>
+        {reviewSummary && reviewSummary.count > 0 ? (
+          <a className="ss-rating" href="/reviews" title="Read and leave reviews">★ {reviewSummary.average.toFixed(1)} · {reviewSummary.count} review{reviewSummary.count === 1 ? "" : "s"}</a>
+        ) : (
+          <a className="ss-rating" href="/reviews" title="Rate Sospana Sonke">★ Rate us</a>
+        )}
         <div className="ss-bottom-note">Free · verified against official careers pages</div>
       </div>
 
@@ -417,6 +429,8 @@ const CSS = `
 .ss-bottom{position:absolute;left:16px;right:16px;bottom:14px;z-index:14;display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:rgba(7,26,34,.7);border:1px solid rgba(94,234,212,.14);border-radius:14px;padding:10px 18px;backdrop-filter:blur(12px);font-size:.82rem;color:#bfeee6}
 .ss-bottom strong{color:#5eead4;font-size:1rem}
 .ss-bottom-note{margin-left:auto;color:#7fa7a3;font-size:.76rem}
+.ss-rating{display:inline-flex;align-items:center;gap:6px;color:#F5B301;font-weight:700;text-decoration:none;background:rgba(245,179,1,.12);border:1px solid rgba(245,179,1,.32);padding:5px 12px;border-radius:999px;font-size:.82rem}
+.ss-rating:hover{background:rgba(245,179,1,.22)}
 .ss-marker{display:flex;align-items:center;gap:4px;cursor:pointer;transition:opacity .3s,transform .2s;transform-origin:center}
 .ss-marker:hover{transform:scale(1.12)}
 .ss-marker-flag{font-size:1.1rem;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
