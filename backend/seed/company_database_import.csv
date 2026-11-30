@@ -61,7 +61,7 @@ Cilo Cybin Holdings,CCC,https://www.cilocybin.com/jobs,green_verified,,true,pend
 City Lodge Hotels,CLH,https://careers.clhg.com/vacancy-posting.aspx,green_verified,fixed was 404 now direct vacancy list,true,pending,South Africa,JSE,
 Clicks Group,CLS,https://careers.clicksgroup.co.za/applicant/index.php,green_verified,fixed was 404 now direct eRecruit list,true,pending,South Africa,JSE,
 Collins Property Group,CPP,,grey_none_verified,,false,no_url,South Africa,JSE,
-Combined Motor Holdings,CMH,,amber_company_route,,false,no_url,South Africa,JSE,
+Combined Motor Holdings,CMH,https://cmh.co.za/careers/,green_verified,,true,pending,South Africa,JSE,
 Compagnie Financière Richemont,CFR,https://careers.richemont.com/en/jobs/,green_verified,direct jobs list 1350 roles,true,pending,South Africa,JSE,
 Copper 360,CPR,,amber_company_route,,false,no_url,South Africa,JSE,
 Coronation Fund Managers,CML,https://coronation.erecruit.co/,green_verified,direct eRecruit portal,true,pending,South Africa,JSE,
@@ -176,7 +176,7 @@ Omnia Holdings,OMN,https://omnia-holdings.careers-page.com/,green_verified,⭐�
 OUTsurance Group,OUT,https://www.outsurance.co.za/about-outsurance/careers/,green_verified,Operations/analytics | direct SmartRecruiters list,true,pending,South Africa,JSE,
 Orion Minerals,ORN,https://www.orionminerals.com.au/,amber_company_route,⭐ Mining,true,pending,South Africa,JSE,
 Oceana Group,OCE,https://oceana.simplify.hr/,green_verified,⭐ Manufacturing/operations | direct ATS list,true,pending,South Africa,JSE,
-OneLogix,OLG,,amber_company_route,Logistics,false,no_url,South Africa,JSE,
+OneLogix,OLG,https://www.onelogix.com/career,green_verified,Logistics,true,pending,South Africa,JSE,
 Octodec Investments,OCT,,amber_company_route,Property,false,no_url,South Africa,JSE,
 Oasis Crescent Property Fund,OAS,,amber_company_route,Property,false,no_url,South Africa,JSE,
 Pan African Resources,PAN,https://www.pnet.co.za/cmp/en/evander-gold-mining-pty-ltd-44228/jobs,green_verified,⭐⭐⭐ Mining / processing | fixed was 404 now Evander subsidiary list,true,pending,South Africa,JSE,
@@ -6775,13 +6775,13 @@ Salungano Group,SLG,https://salunganogroup.com/careers/,green_verified,2026-10-0
 SweepSouth,,https://apply.workable.com/sweepsouth/,green_verified,2026-10-09 verified direct jobs page,true,pending,South Africa,PRIVATE,https://sweepsouth.com/
 OfferZen,,https://job-boards.greenhouse.io/offerzen,green_verified,2026-10-09 verified direct jobs page,true,pending,South Africa,PRIVATE,
 BDO South Africa,,https://www.bdo.co.za/en-za/careers,green_verified,2026-10-09 verified direct jobs page,true,pending,South Africa,PRIVATE,https://www.bdo.co.za/en-za/home
-Woolworths Holdings,WHL,,grey_none_verified,"2026-10-09 employer, no verified jobs page",false,no_url,South Africa,JSE,https://www.woolworths.co.za/
+Woolworths Holdings,WHL,https://careers.woolworths.co.za/,green_verified,"2026-10-09 employer, no verified jobs page",true,pending,South Africa,JSE,https://www.woolworths.co.za/
 Huge Group,HUG,,grey_none_verified,"2026-10-09 employer, no verified jobs page",false,no_url,South Africa,JSE,https://www.hugegroup.com/
 Grand Parade Investments,GPL,,grey_none_verified,"2026-10-09 employer, no verified jobs page",false,no_url,South Africa,JSE,https://www.grandparade.co.za/
 Nictus,NCS,,grey_none_verified,"2026-10-09 employer, no verified jobs page",false,no_url,South Africa,JSE,https://www.nictus.co.za/
 Trellidor Holdings,TRL,,grey_none_verified,"2026-10-09 employer, no verified jobs page",false,no_url,South Africa,JSE,https://trellidor.co.za/
 Rex Trueform Group,RTO,,grey_none_verified,"2026-10-09 employer, no verified jobs page",false,no_url,South Africa,JSE,https://rextrueform.com/
-Tongaat Hulett,TON,,grey_none_verified,"2026-10-09 employer, no verified jobs page",false,no_url,South Africa,JSE,https://www.tongaat.com/
+Tongaat Hulett,TON,https://www.tongaat.com/careers/opportunities/,green_verified,"2026-10-09 employer, no verified jobs page",true,pending,South Africa,JSE,https://www.tongaat.com/
 We Buy Cars Holdings,WBC,https://www.webuycars.co.za/careers,global_group,"2026-10-09 employer, no verified jobs page. careers_scope=global. Official careers page.",true,pending,South Africa,JSE,https://www.webuycars.co.za/
 Curro Holdings,,,grey_none_verified,"2026-10-09 employer, no verified jobs page",false,no_url,South Africa,PRIVATE,https://www.curro.co.za/
 Biovac,,https://biovac.teamtailor.com/jobs,green_verified,2026-10-09 employer. 2026-10-10 fill-blanks: own Teamtailor board lists Network Engineer and AMD Scientist in Cape Town and Johannesburg.,true,pending,South Africa,PRIVATE,https://biovac.co.za/
@@ -6789,7 +6789,7 @@ Astron Energy,,https://glencore.wd3.myworkdayjobs.com/astronenergy,green_verifie
 Vumatel,,,grey_none_verified,"2026-10-09 employer, no verified jobs page",false,no_url,South Africa,PRIVATE,https://vumatel.co.za/
 Frogfoot,,https://frogfootcom.simplify.hr/,green_verified,2026-10-09 verified direct jobs page,true,pending,South Africa,PRIVATE,https://www.frogfoot.co.za/
 BrightRock,,,grey_none_verified,"2026-10-09 employer, no verified jobs page",false,no_url,South Africa,PRIVATE,https://www.brightrock.co.za/
-Clientele,CLI,,grey_none_verified,"2026-10-09 employer, no verified jobs page",false,no_url,South Africa,JSE,https://clientele.co.za/
+Clientele,CLI,https://clientele.co.za/careers/,green_verified,"2026-10-09 employer, no verified jobs page",true,pending,South Africa,JSE,https://clientele.co.za/
 Carry1st,,https://apply.workable.com/carry1st/,green_verified,2026-10-09 verified direct jobs page,true,pending,South Africa,PRIVATE,https://carry1st.com/
 One Acre Fund,,https://oneacrefund.org/careers/job-openings,green_verified,2026-10-09 verified direct jobs page,true,pending,Kenya,PRIVATE,https://oneacrefund.org/
 Kakuzi,,https://www.kakuzi.co.ke/careers,green_verified,2026-10-09 verified direct jobs page,true,pending,Kenya,PRIVATE,https://www.kakuzi.co.ke/
@@ -6967,8 +6967,8 @@ University Teaching Hospital of Kigali (CHUK),,,grey_none_verified,"2026-10-09 t
 Airtel Rwanda,,,grey_none_verified,"2026-10-09 thin-markets employer, no verified jobs page",false,no_url,Rwanda,PRIVATE,https://www.airtel.co.rw/
 Sygnia,SYG,https://sygnia.simplify.hr/,green_verified,2026-10-09 SA gap: simplify.hr board states there are currently no open jobs listed.,true,pending,South Africa,JSE,https://www.sygnia.co.za/
 Zeda,ZZD,,grey_none_verified,"2026-10-09 SA gap, no verified jobs page",false,no_url,South Africa,JSE,
-iOCO,IOC,,grey_none_verified,"2026-10-09 SA gap, no verified jobs page",false,no_url,South Africa,JSE,
-Hosken Consolidated Investments,HCI,,grey_none_verified,"2026-10-09 SA gap, no verified jobs page",false,no_url,South Africa,JSE,
+iOCO,IOC,https://ioco.tech/careers,green_verified,"2026-10-09 SA gap, no verified jobs page",true,pending,South Africa,JSE,
+Hosken Consolidated Investments,HCI,https://www.hci.co.za/careers/,green_verified,"2026-10-09 SA gap, no verified jobs page",true,pending,South Africa,JSE,
 Nutun,NTU,,grey_none_verified,"2026-10-09 SA gap, no verified jobs page",false,no_url,South Africa,JSE,https://www.nutun.com/
 SA Corporate Real Estate,SAC,,grey_none_verified,"2026-10-09 SA gap, no verified jobs page",false,no_url,South Africa,JSE,https://sacorporatefund.co.za/
 Deneb Investments,DNB,,grey_none_verified,"2026-10-09 SA gap, no verified jobs page",false,no_url,South Africa,JSE,https://deneb.co.za/
