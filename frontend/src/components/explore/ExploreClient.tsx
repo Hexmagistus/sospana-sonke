@@ -178,7 +178,6 @@ export default function ExploreClient() {
 
       const style: any = {
         version: 8,
-        glyphs: undefined,
         sources: {
           countries: { type: "geojson", data: africaCountries as any, promoteId: "name" },
           provinces: { type: "geojson", data: { type: "FeatureCollection", features: [] }, promoteId: "province" },
