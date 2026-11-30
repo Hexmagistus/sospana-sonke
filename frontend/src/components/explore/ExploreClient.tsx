@@ -9,6 +9,25 @@ import { COUNTRY_FLAGS } from "@/lib/countryFlags";
 import { fetchGroupRows, groupByName } from "@/lib/explorer/categoryGroups";
 import { api } from "@/lib/api";
 import type { Company } from "@/lib/types";
+import oppData from "@/data/opportunitiesToday.json";
+import manualVac from "@/data/manualVacancies.json";
+import { PROVINCES, provinceOf } from "@/lib/province";
+
+// Open roles by province, for the "click a province to see what's in it" panel.
+// Province is derived from each role's free-text location (South Africa only;
+// provinceOf returns null elsewhere, so other countries fall back to empty).
+type ProvPost = { employer: string; title: string; location: string | null; closingDate?: string | null; url?: string; category?: string };
+const PROV_NAME_TO_CODE: Record<string, string> = Object.fromEntries(PROVINCES.map((p) => [p.name, p.code]));
+const ALL_PROV_POSTS: ProvPost[] = [
+  ...(((oppData as { posts?: ProvPost[] }).posts) || []),
+  ...(((manualVac as { posts?: ProvPost[] }).posts) || []),
+];
+function rolesInProvince(provinceName: string): ProvPost[] {
+  const code = PROV_NAME_TO_CODE[provinceName];
+  if (!code) return [];
+  const today = new Date().toISOString().slice(0, 10);
+  return ALL_PROV_POSTS.filter((p) => provinceOf(p.location) === code && (!p.closingDate || p.closingDate >= today));
+}
 
 export type GroupName = "universities" | "colleges" | "hospitals" | "ngos" | "government";
 
@@ -38,75 +57,6 @@ function flag(name: string): string {
   return COUNTRY_FLAGS[name] || "🏳️";
 }
 
-// One collapsible country row in the mobile directory. Employers are fetched
-// lazily the first time the row is opened (and refetched if the category
-// filter changes while it is open).
-function CountryNode({ c, api, category, preEmployers }: { c: { name: string; count: number; flag: string }; api: string; category: string; preEmployers?: Employer[] }) {
-  const [open, setOpen] = useState(false);
-  const [emp, setEmp] = useState<Employer[] | null>(preEmployers ?? null);
-  const [loading, setLoading] = useState(false);
-
-  const load = useCallback(async () => {
-    if (preEmployers) { setEmp(preEmployers); return; } // group mode: already in memory
-    if (!api) { setEmp([]); return; }
-    setLoading(true);
-    try {
-      const params = new URLSearchParams({ country: c.name, limit: "60" });
-      if (category) params.set("group", category);
-      const res = await fetch(`${api}/companies?${params.toString()}`, { headers: { Accept: "application/json" } });
-      const data = res.ok ? await res.json() : [];
-      const rows: Employer[] = Array.isArray(data) ? data : data.companies || data.items || [];
-      setEmp(rows);
-    } catch {
-      setEmp([]);
-    } finally {
-      setLoading(false);
-    }
-  }, [api, c.name, category, preEmployers]);
-
-  useEffect(() => { if (open) { setEmp(null); load(); } }, [category]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  return (
-    <details
-      className="ssm-node"
-      onToggle={(e) => {
-        const o = (e.currentTarget as HTMLDetailsElement).open;
-        setOpen(o);
-        if (o && emp === null && !loading) load();
-      }}
-    >
-      <summary className="ssm-sum">
-        <span className="ssm-flag">{c.flag}</span>
-        <span className="ssm-name">{c.name}</span>
-        {c.count > 0 && <span className="ssm-count">{c.count}</span>}
-        <span className="ssm-caret">▸</span>
-      </summary>
-      <div className="ssm-kids">
-        {loading && <div className="ssm-muted">Loading employers…</div>}
-        {!loading && emp && emp.length === 0 && (
-          <a className="ssm-muted" href={`/employers?country=${encodeURIComponent(c.name)}`}>Open the directory →</a>
-        )}
-        {!loading && emp && emp.map((e) => (
-          <div key={e.company_name} className="ssm-emp">
-            <span className="ssm-emp-name">{e.company_name}</span>
-            <span className="ssm-emp-meta">{e.source_type}</span>
-            {typeof e.open_vacancies === "number" && e.open_vacancies > 0 && <span className="ssm-emp-open">{e.open_vacancies} open</span>}
-            {e.careers_url && <a className="ssm-emp-link" href={e.careers_url} target="_blank" rel="noreferrer">Careers →</a>}
-          </div>
-        ))}
-        {!loading && emp && emp.length > 0 && (
-          <a className="ssm-all" href={`/employers?country=${encodeURIComponent(c.name)}`}>
-            View all employers in {c.name}
-            {emp.reduce((s, e) => s + (e.open_vacancies || 0), 0) > 0
-              ? ` — ${emp.reduce((s, e) => s + (e.open_vacancies || 0), 0)} open`
-              : ""} →
-          </a>
-        )}
-      </div>
-    </details>
-  );
-}
-
 export default function ExploreClient({ group }: { group?: GroupName } = {}) {
   const groupMeta = group ? groupByName(group) : null;
   const mapEl = useRef<HTMLDivElement | null>(null);
@@ -119,6 +69,7 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
 
   const [ready, setReady] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
+  const [selectedProvince, setSelectedProvince] = useState<{ name: string; roles: ProvPost[] } | null>(null);
   const [employers, setEmployers] = useState<Employer[] | null>(null);
   const [loadingEmp, setLoadingEmp] = useState(false);
   const [category, setCategory] = useState("");
@@ -132,20 +83,10 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
       .catch(() => {});
   }, []);
 
-  // On phones the world map is an unreadable mass of pins, so we swap it for a
-  // clean, collapsible country → employer directory (same pattern as the
-  // Opportunities page). The map is kept for tablets/desktop where it reads well.
+  // Render the map only after hydration (phones use the same desktop map view,
+  // so there is no separate mobile branch — nothing is withheld on mobile).
   const [mounted, setMounted] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-    const mq = window.matchMedia("(max-width: 760px)");
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener?.("change", update);
-    window.addEventListener("resize", update);
-    return () => { mq.removeEventListener?.("change", update); window.removeEventListener("resize", update); };
-  }, []);
+  useEffect(() => { setMounted(true); }, []);
 
   // Group mode (/government, /universities, …): fetch that group's employers
   // once and derive country counts + per-country employer lists from them, so
@@ -261,16 +202,19 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
       const maplibregl = (window as any).__maplibregl;
       const cen = (provCentroidsRef.current || {})[name] || {};
       for (const [prov, ll] of Object.entries(cen)) {
+        const n = rolesInProvince(prov).length;
         const el = document.createElement("div");
-        el.className = "ss-prov-label";
-        el.textContent = prov;
+        el.className = "ss-prov-label" + (n > 0 ? " has-roles" : "");
+        el.innerHTML = n > 0 ? `${prov} <b>${n}</b>` : prov;
+        el.title = n > 0 ? `${prov}: ${n} open role${n === 1 ? "" : "s"}` : prov;
+        el.addEventListener("click", (ev) => { ev.stopPropagation(); openProvince(prov, name); });
         const mk = new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat(ll as LngLat).addTo(map);
         provMarkersRef.current.push(mk);
       }
     } catch {
       /* provinces are a progressive enhancement */
     }
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const clearProvinces = useCallback(() => {
     const map = mapRef.current;
@@ -286,9 +230,18 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
     provMarkersRef.current = [];
   }, []);
 
+  // Click a province → show the open roles located in it.
+  const openProvince = useCallback((provinceName: string, country: string) => {
+    setSelectedProvince({ name: provinceName, roles: rolesInProvince(provinceName) });
+    const map = mapRef.current;
+    const cen = (provCentroidsRef.current || {})[country]?.[provinceName] as LngLat | undefined;
+    if (map && cen) map.flyTo({ center: cen, zoom: 5.4, speed: 0.8, essential: true });
+  }, []);
+
   const selectCountry = useCallback((name: string) => {
     const map = mapRef.current;
     setSelected(name);
+    setSelectedProvince(null);
     setEmployers(null);
     loadEmployers(name, category);
     const c = CENTROIDS[name];
@@ -300,6 +253,7 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
   const backToContinent = useCallback(() => {
     const map = mapRef.current;
     setSelected(null);
+    setSelectedProvince(null);
     setEmployers(null);
     clearProvinces();
     markersRef.current.forEach((m) => { m.getElement().style.opacity = "1"; m.getElement().style.pointerEvents = "auto"; });
@@ -312,7 +266,7 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
 
   // ---- init map (desktop/tablet only) ----
   useEffect(() => {
-    if (!mounted || isMobile) return; // phones get the directory view, not the map
+    if (!mounted) return; // run after hydration
     if (!groupReady) return; // in group mode, wait for the group's counts to load
     let cancelled = false;
     (async () => {
@@ -381,6 +335,13 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
           hoverId.current = null;
         });
         map.on("click", "country-fill", (e: any) => {
+          // If a province is drawn under the click, open it; else select the country.
+          const prov = map.queryRenderedFeatures(e.point, { layers: ["province-fill"] });
+          if (prov.length) {
+            const pr = prov[0].properties?.province;
+            const ctry = prov[0].properties?.country;
+            if (pr && ctry) { openProvince(pr, ctry); return; }
+          }
           const name = e.features?.[0]?.properties?.name;
           if (name) selectCountry(name);
         });
@@ -425,83 +386,10 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
       provMarkersRef.current.forEach((m) => m.remove());
       if (mapRef.current) { mapRef.current.remove(); mapRef.current = null; }
     };
-  }, [mounted, isMobile, groupReady]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [mounted, groupReady]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const selFlag = selected ? flag(selected) : "";
   const selCount = selected ? effectiveCounts[selected] || 0 : 0;
-
-  // ---- MOBILE: clean collapsible directory instead of the map ----
-  if (mounted && isMobile) {
-    return (
-      <div className="ssm">
-        <div className="ssm-hero">
-          <div className="ssm-brand">◆ Sospana Sonke</div>
-          <div className="ssm-tag">{groupMeta ? groupMeta.title : "Research · Opportunity · Impact"}</div>
-          <div className="ssm-metrics">
-            <span><strong>{totals.employers.toLocaleString()}</strong> {groupMeta ? groupMeta.noun : "employers"}</span>
-            <span><strong>{totals.countries}</strong> countries</span>
-            {!group && <span><strong>6</strong> continents</span>}
-            {reviewSummary && reviewSummary.count > 0 ? (
-              <a className="ssm-rate" href="/reviews">★ {reviewSummary.average.toFixed(1)} · {reviewSummary.count} review{reviewSummary.count === 1 ? "" : "s"}</a>
-            ) : (
-              <a className="ssm-rate" href="/reviews">★ Rate us</a>
-            )}
-          </div>
-        </div>
-
-        <nav className="ssm-links">
-          <a href="/employers">Employers</a>
-          <a href="/opportunities-today">Vacancies</a>
-          <a href="/government">Government</a>
-          <a href="/agent">Career Agent</a>
-        </nav>
-
-        <input
-          className="ssm-searchbox"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search countries…"
-          aria-label="Search countries"
-        />
-
-        {!group && (
-          <div className="ssm-chips">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat.id || "all"}
-                className={"ssm-chip" + (category === cat.id ? " on" : "")}
-                onClick={() => setCategory(cat.id)}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-        )}
-
-        <div className="ssm-listhead">Countries ({filteredList.length})</div>
-        <div className="ssm-tree">
-          {group && !groupReady && <div className="ssm-muted">Loading {groupMeta?.noun || "employers"}…</div>}
-          {groupReady && filteredList.map((c) => (
-            <CountryNode
-              key={c.name}
-              c={c}
-              api={API}
-              category={category}
-              preEmployers={group ? (employersByCountry?.[c.name] || []) : undefined}
-            />
-          ))}
-          {groupReady && filteredList.length === 0 && <div className="ssm-muted">No countries match “{search}”.</div>}
-        </div>
-
-        <div className="ssm-foot">
-          Free · verified against official careers pages.<br />
-          Open on a larger screen for the interactive world map.
-        </div>
-
-        <style>{CSS}</style>
-      </div>
-    );
-  }
 
   return (
     <div className="ss-explore">
@@ -602,6 +490,38 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
         </section>
       )}
 
+      {/* PROVINCE roles panel */}
+      {selectedProvince && (
+        <section className="ss-prov-panel">
+          <button className="ss-back" onClick={() => setSelectedProvince(null)}>‹ Back{selected ? ` to ${selected}` : ""}</button>
+          <div className="ss-cp-head">
+            <span className="ss-cp-flag">📍</span>
+            <div>
+              <h2>{selectedProvince.name}</h2>
+              <p>{selectedProvince.roles.length} open role{selectedProvince.roles.length === 1 ? "" : "s"} here</p>
+            </div>
+          </div>
+          <div className="ss-cp-list">
+            {selectedProvince.roles.length === 0 && (
+              <div className="ss-muted">No open roles mapped to this province yet. <a href="/opportunities-today">See all opportunities →</a></div>
+            )}
+            {selectedProvince.roles.slice(0, 60).map((r, i) => (
+              <div key={`${r.employer}-${r.title}-${i}`} className="ss-emp">
+                <div className="ss-emp-name">{r.title}</div>
+                <div className="ss-emp-meta">
+                  <span>{r.employer}</span>
+                  {r.location ? <span>· {r.location}</span> : null}
+                </div>
+                {r.url && <a className="ss-emp-link" href={r.url} target="_blank" rel="noreferrer">View &amp; apply →</a>}
+              </div>
+            ))}
+            {selectedProvince.roles.length > 60 && (
+              <a className="ss-emp-link" href="/opportunities-today">+{selectedProvince.roles.length - 60} more on Opportunities today →</a>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* BOTTOM stats bar */}
       <div className="ss-bottom">
         {groupMeta && <div className="ss-bottom-group"><strong>{groupMeta.title}</strong></div>}
@@ -676,13 +596,18 @@ const CSS = `
 .ss-marker-empty{opacity:.55}
 .ss-marker-empty .ss-marker-flag{font-size:.9rem}
 .ss-flagonly .ss-marker-count{display:none}
-.ss-prov-label{font-size:.66rem;color:#bdeee7;background:rgba(5,22,30,.55);padding:1px 6px;border-radius:6px;border:1px solid rgba(94,234,212,.18);white-space:nowrap;pointer-events:none}
+.ss-prov-label{font-size:.66rem;color:#bdeee7;background:rgba(5,22,30,.55);padding:1px 6px;border-radius:6px;border:1px solid rgba(94,234,212,.18);white-space:nowrap;pointer-events:auto;cursor:pointer;transition:background .15s,transform .15s}
+.ss-prov-label:hover{background:rgba(94,234,212,.22);color:#fff;transform:scale(1.06)}
+.ss-prov-label.has-roles{color:#eafaf7;border-color:rgba(94,234,212,.4)}
+.ss-prov-label b{color:#05161e;background:#5eead4;border-radius:999px;padding:0 5px;margin-left:3px;font-size:.6rem}
+.ss-prov-panel{position:absolute;top:66px;left:332px;width:340px;max-width:40vw;z-index:17;background:rgba(7,26,34,.92);border:1px solid rgba(94,234,212,.28);border-radius:16px;padding:16px;backdrop-filter:blur(16px);box-shadow:0 24px 60px -24px rgba(0,0,0,.85);max-height:calc(100vh - 150px);overflow-y:auto}
 .maplibregl-ctrl-group{background:rgba(7,26,34,.8)!important;border:1px solid rgba(94,234,212,.2)!important}
 .maplibregl-ctrl-group button+button{border-top:1px solid rgba(94,234,212,.15)!important}
 @media (max-width:760px){
   .ss-left{top:62px;width:84vw;bottom:auto;max-height:46vh}
   .ss-right{top:auto;bottom:70px;right:12px;flex-direction:row;flex-wrap:wrap;width:auto;max-width:76vw}
   .ss-country-panel{right:12px;left:12px;width:auto;top:auto;bottom:70px;max-height:50vh}
+  .ss-prov-panel{right:12px;left:12px;width:auto;max-width:none;top:auto;bottom:70px;max-height:56vh}
   .ss-bottom{font-size:.72rem;gap:10px}
   .ss-bottom-note{display:none}
   .ss-marker-flag{font-size:.95rem}
