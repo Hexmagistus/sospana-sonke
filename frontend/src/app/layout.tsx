@@ -184,19 +184,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <WelcomeNote />
             </main>
             <footer className="mx-auto max-w-6xl px-4 pb-28 pt-8 md:pb-12">
-              <div
-                className="mx-auto max-w-2xl rounded-2xl border border-ss-tech/30 bg-ss-surface/60 px-5 py-4 text-center backdrop-blur-sm"
-                style={{ boxShadow: "0 0 34px var(--ss-tech-glow)" }}
-              >
-                <p className="text-sm font-semibold leading-relaxed sm:text-base">
-                  <span className="text-xl align-middle">🐢💨</span>{" "}
-                  <span className="animate-gradient-text bg-gradient-to-r from-[#05606F] via-[#6b4700] to-[#5b3fd6] bg-clip-text font-extrabold text-transparent dark:from-[#22d3ee] dark:via-[#FCC033] dark:to-[#a78bfa]">
-                    Our server rides the free tier
-                  </span>{" "}
-                  — so it can be a little slow to wake up, and we&apos;re actively speeding it up. We keep Sospana Sonke{" "}
-                  <span className="font-extrabold text-ss-primary" style={{ textShadow: "0 0 18px var(--ss-primary-glow)" }}>free for everyone</span>, always. 💛
-                </p>
-              </div>
               <p className="mx-auto mt-4 max-w-2xl text-center text-xs leading-relaxed text-ss-muted">
                 Organisation names and logos belong to their owners; listing them does not imply
                 partnership or endorsement.{" "}
