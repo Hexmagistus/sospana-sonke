@@ -2,8 +2,8 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
-import africaCountries from "@/data/africa-countries.json";
-import centroids from "@/data/africa-centroids.json";
+import worldCountries from "@/data/world-countries.json";
+import centroids from "@/data/world-centroids.json";
 import snapshot from "@/data/directory-snapshot.json";
 import { COUNTRY_FLAGS } from "@/lib/countryFlags";
 
@@ -51,8 +51,8 @@ export default function ExploreClient() {
   const [leftOpen, setLeftOpen] = useState(true);
 
   const countryList = useMemo(() => {
-    const names = Object.keys(CENTROIDS);
-    return names
+    return Object.keys(COUNTS)
+      .filter((n) => CENTROIDS[n])
       .map((n) => ({ name: n, count: COUNTS[n] || 0, flag: flag(n) }))
       .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   }, []);
@@ -109,6 +109,7 @@ export default function ExploreClient() {
       const all = provinceCacheRef.current;
       const feats = (all.features || []).filter((f: any) => f.properties.country === name);
       const src = map.getSource("provinces");
+      if (!feats.length) { if (src) src.setData({ type: "FeatureCollection", features: [] }); return; }
       if (src) src.setData({ type: "FeatureCollection", features: feats });
       map.setPaintProperty("province-line", "line-opacity", 0.8);
       map.setPaintProperty("province-fill", "fill-opacity", 0.14);
@@ -161,7 +162,7 @@ export default function ExploreClient() {
     setEmployers(null);
     clearProvinces();
     markersRef.current.forEach((m) => { m.getElement().style.opacity = "1"; m.getElement().style.pointerEvents = "auto"; });
-    if (map) map.flyTo({ center: [20, 2], zoom: 2.7, speed: 0.9, essential: true });
+    if (map) map.flyTo({ center: [12, 20], zoom: 1.5, speed: 0.9, essential: true });
   }, [clearProvinces]);
 
   useEffect(() => {
@@ -179,7 +180,7 @@ export default function ExploreClient() {
       const style: any = {
         version: 8,
         sources: {
-          countries: { type: "geojson", data: africaCountries as any, promoteId: "name" },
+          countries: { type: "geojson", data: worldCountries as any, promoteId: "name" },
           provinces: { type: "geojson", data: { type: "FeatureCollection", features: [] }, promoteId: "province" },
         },
         layers: [
@@ -208,9 +209,9 @@ export default function ExploreClient() {
       const map = new maplibregl.Map({
         container: mapEl.current,
         style,
-        center: [20, 2],
-        zoom: 2.7,
-        minZoom: 2,
+        center: [12, 20],
+        zoom: 1.5,
+        minZoom: 1,
         maxZoom: 9,
         attributionControl: false,
         dragRotate: false,
@@ -269,8 +270,8 @@ export default function ExploreClient() {
 
   return (
     <div className="ss-explore">
-      <div ref={mapEl} className="ss-map-canvas" aria-label="Interactive map of Africa" />
-      {!ready && <div className="ss-loading">Loading the map of Africa…</div>}
+      <div ref={mapEl} className="ss-map-canvas" aria-label="Interactive map of the world" />
+      {!ready && <div className="ss-loading">Loading the world map…</div>}
 
       {/* top-left brand + collapse */}
       <div className="ss-brand">
@@ -329,7 +330,7 @@ export default function ExploreClient() {
       {/* COUNTRY detail panel */}
       {selected && (
         <section className="ss-country-panel">
-          <button className="ss-back" onClick={backToContinent}>‹ Back to Africa</button>
+          <button className="ss-back" onClick={backToContinent}>‹ Back to world map</button>
           <div className="ss-cp-head">
             <span className="ss-cp-flag">{selFlag}</span>
             <div>
@@ -361,9 +362,9 @@ export default function ExploreClient() {
 
       {/* BOTTOM stats bar */}
       <div className="ss-bottom">
-        <div><strong>{totals.countries}</strong> African countries</div>
+        <div><strong>{totals.countries}</strong> countries</div>
         <div><strong>{totals.employers.toLocaleString()}</strong> employers tracked</div>
-        <div><strong>{totals.active}</strong> countries with opportunities</div>
+        <div><strong>6</strong> continents</div>
         <div className="ss-bottom-note">Free · verified against official careers pages</div>
       </div>
 
