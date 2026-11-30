@@ -125,7 +125,7 @@ Iveri,IVR,,amber_company_route,Technology / payments,false,no_url,South Africa,J
 Investec Property Fund,IPF,,amber_company_route,Property,false,no_url,South Africa,JSE,
 JSE Limited,JSE,https://www.jse.co.za/careers/vacancies,green_verified,⭐ Operations / technology / finance | direct vacancies page,true,pending,South Africa,JSE,
 Jubilee Metals Group,JBL,https://jubileemetalsgroup.com/careers/,green_verified,⭐⭐⭐ Mining / processing,true,pending,South Africa,JSE,
-Jasco Electronics Holdings,JSC,,grey_none_verified,⭐ Technology / engineering | careers page removed 404,false,no_url,South Africa,JSE,
+Jasco Electronics Holdings,JSC,https://jasco.co.za/job-apply/,green_verified,⭐ Technology / engineering | careers page removed 404,true,pending,South Africa,JSE,
 Journey,—,,amber_company_route,Travel / services,false,no_url,South Africa,JSE,
 KAL Group,KAL,https://kalgroup.simplify.hr/,green_verified,⭐ Operations / supply chain | direct ATS list,true,pending,South Africa,JSE,
 KAP Limited,KAP,https://www.kap.co.za/careers/,green_verified,⭐⭐⭐ Manufacturing / chemicals / logistics,true,pending,South Africa,JSE,
@@ -6969,7 +6969,7 @@ Sygnia,SYG,https://sygnia.simplify.hr/,green_verified,2026-10-09 SA gap: simplif
 Zeda,ZZD,,grey_none_verified,"2026-10-09 SA gap, no verified jobs page",false,no_url,South Africa,JSE,
 iOCO,IOC,https://ioco.tech/careers,green_verified,"2026-10-09 SA gap, no verified jobs page",true,pending,South Africa,JSE,
 Hosken Consolidated Investments,HCI,https://www.hci.co.za/careers/,green_verified,"2026-10-09 SA gap, no verified jobs page",true,pending,South Africa,JSE,
-Nutun,NTU,,grey_none_verified,"2026-10-09 SA gap, no verified jobs page",false,no_url,South Africa,JSE,https://www.nutun.com/
+Nutun,NTU,https://www.nutun.com/careers,green_verified,"2026-10-09 SA gap, no verified jobs page",true,pending,South Africa,JSE,https://www.nutun.com/
 SA Corporate Real Estate,SAC,,grey_none_verified,"2026-10-09 SA gap, no verified jobs page",false,no_url,South Africa,JSE,https://sacorporatefund.co.za/
 Deneb Investments,DNB,,grey_none_verified,"2026-10-09 SA gap, no verified jobs page",false,no_url,South Africa,JSE,https://deneb.co.za/
 Vunani,VUN,,grey_none_verified,"2026-10-09 SA gap, no verified jobs page",false,no_url,South Africa,JSE,
