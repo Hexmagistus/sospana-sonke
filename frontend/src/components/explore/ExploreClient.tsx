@@ -45,7 +45,7 @@ function CountryNode({ c, api, category }: { c: { name: string; count: number; f
     if (!api) { setEmp([]); return; }
     setLoading(true);
     try {
-      const params = new URLSearchParams({ country: c.name, limit: "25" });
+      const params = new URLSearchParams({ country: c.name, limit: "60" });
       if (category) params.set("group", category);
       const res = await fetch(`${api}/companies?${params.toString()}`, { headers: { Accept: "application/json" } });
       const data = res.ok ? await res.json() : [];
@@ -89,7 +89,12 @@ function CountryNode({ c, api, category }: { c: { name: string; count: number; f
           </div>
         ))}
         {!loading && emp && emp.length > 0 && (
-          <a className="ssm-all" href={`/employers?country=${encodeURIComponent(c.name)}`}>View all employers in {c.name} →</a>
+          <a className="ssm-all" href={`/employers?country=${encodeURIComponent(c.name)}`}>
+            View all employers in {c.name}
+            {emp.reduce((s, e) => s + (e.open_vacancies || 0), 0) > 0
+              ? ` — ${emp.reduce((s, e) => s + (e.open_vacancies || 0), 0)} open`
+              : ""} →
+          </a>
         )}
       </div>
     </details>
@@ -164,7 +169,7 @@ export default function ExploreClient() {
     setLoadingEmp(true);
     setEmployers(null);
     try {
-      const params = new URLSearchParams({ country: name, limit: "12" });
+      const params = new URLSearchParams({ country: name, limit: "60" });
       if (cat) params.set("group", cat);
       const res = await fetch(`${API}/companies?${params.toString()}`, { headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error(String(res.status));
@@ -508,7 +513,12 @@ export default function ExploreClient() {
             </div>
           </div>
           <div className="ss-cp-actions">
-            <a href={`/employers?country=${encodeURIComponent(selected)}`}>View all employers →</a>
+            <a href={`/employers?country=${encodeURIComponent(selected)}`}>
+              View all employers
+              {employers && employers.reduce((s, e) => s + (e.open_vacancies || 0), 0) > 0
+                ? ` — ${employers.reduce((s, e) => s + (e.open_vacancies || 0), 0)} open`
+                : ""} →
+            </a>
           </div>
           <div className="ss-cp-list">
             {loadingEmp && <div className="ss-muted">Loading employers…</div>}
