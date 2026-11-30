@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { GroupDirectoryPage } from "@/components/GroupDirectory";
+import ExploreClient from "@/components/explore/ExploreClient";
 import { groupByName } from "@/lib/explorer/categoryGroups";
 
-// Shared explorer page; this group's categories live in lib/explorer/categoryGroups.ts.
+// Same map/directory experience as the homepage, pre-filtered to this group.
 const group = groupByName("government");
 
 export const metadata: Metadata = { title: group.title, description: group.blurb, alternates: { canonical: group.path } };
 
 export default function Page() {
-  return <GroupDirectoryPage name="government" />;
+  return <ExploreClient group="government" />;
 }

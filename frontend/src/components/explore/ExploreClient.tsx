@@ -6,6 +6,11 @@ import worldCountries from "@/data/world-countries.json";
 import centroids from "@/data/world-centroids.json";
 import snapshot from "@/data/directory-snapshot.json";
 import { COUNTRY_FLAGS } from "@/lib/countryFlags";
+import { fetchGroupRows, groupByName } from "@/lib/explorer/categoryGroups";
+import { api } from "@/lib/api";
+import type { Company } from "@/lib/types";
+
+export type GroupName = "universities" | "colleges" | "hospitals" | "ngos" | "government";
 
 type LngLat = [number, number];
 const CENTROIDS = centroids as unknown as Record<string, LngLat>;
@@ -36,12 +41,13 @@ function flag(name: string): string {
 // One collapsible country row in the mobile directory. Employers are fetched
 // lazily the first time the row is opened (and refetched if the category
 // filter changes while it is open).
-function CountryNode({ c, api, category }: { c: { name: string; count: number; flag: string }; api: string; category: string }) {
+function CountryNode({ c, api, category, preEmployers }: { c: { name: string; count: number; flag: string }; api: string; category: string; preEmployers?: Employer[] }) {
   const [open, setOpen] = useState(false);
-  const [emp, setEmp] = useState<Employer[] | null>(null);
+  const [emp, setEmp] = useState<Employer[] | null>(preEmployers ?? null);
   const [loading, setLoading] = useState(false);
 
   const load = useCallback(async () => {
+    if (preEmployers) { setEmp(preEmployers); return; } // group mode: already in memory
     if (!api) { setEmp([]); return; }
     setLoading(true);
     try {
@@ -56,7 +62,7 @@ function CountryNode({ c, api, category }: { c: { name: string; count: number; f
     } finally {
       setLoading(false);
     }
-  }, [api, c.name, category]);
+  }, [api, c.name, category, preEmployers]);
 
   useEffect(() => { if (open) { setEmp(null); load(); } }, [category]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -101,7 +107,8 @@ function CountryNode({ c, api, category }: { c: { name: string; count: number; f
   );
 }
 
-export default function ExploreClient() {
+export default function ExploreClient({ group }: { group?: GroupName } = {}) {
+  const groupMeta = group ? groupByName(group) : null;
   const mapEl = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<any>(null);
   const markersRef = useRef<any[]>([]);
@@ -140,12 +147,54 @@ export default function ExploreClient() {
     return () => { mq.removeEventListener?.("change", update); window.removeEventListener("resize", update); };
   }, []);
 
+  // Group mode (/government, /universities, …): fetch that group's employers
+  // once and derive country counts + per-country employer lists from them, so
+  // the same map/directory shows figures filtered to the group. The homepage
+  // (no group) keeps using the fast static snapshot counts.
+  const [groupRows, setGroupRows] = useState<Company[] | null>(null);
+  useEffect(() => {
+    if (!group) return;
+    let cancelled = false;
+    fetchGroupRows(group, (p) => api.get<Company[]>(p))
+      .then((rows) => { if (!cancelled) setGroupRows(rows); })
+      .catch(() => { if (!cancelled) setGroupRows([]); });
+    return () => { cancelled = true; };
+  }, [group]);
+  const groupReady = !group || groupRows !== null;
+
+  const effectiveCounts = useMemo(() => {
+    if (!group) return COUNTS;
+    const c: Record<string, number> = {};
+    for (const r of groupRows || []) {
+      const n = (r.country || "").trim();
+      if (n) c[n] = (c[n] || 0) + 1;
+    }
+    return c;
+  }, [group, groupRows]);
+
+  const employersByCountry = useMemo(() => {
+    if (!group) return null;
+    const m: Record<string, Employer[]> = {};
+    for (const r of groupRows || []) {
+      const n = (r.country || "").trim();
+      if (!n) continue;
+      (m[n] ||= []).push({
+        company_name: r.company_name,
+        source_type: r.source_type,
+        country: n,
+        careers_url: r.careers_url ?? null,
+        open_vacancies: (r as { open_vacancies?: number }).open_vacancies,
+      });
+    }
+    return m;
+  }, [group, groupRows]);
+
   const countryList = useMemo(() => {
-    return Object.keys(COUNTS)
+    return Object.keys(effectiveCounts)
       .filter((n) => CENTROIDS[n])
-      .map((n) => ({ name: n, count: COUNTS[n] || 0, flag: flag(n) }))
+      .map((n) => ({ name: n, count: effectiveCounts[n] || 0, flag: flag(n) }))
       .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-  }, []);
+  }, [effectiveCounts]);
 
   const filteredList = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -165,6 +214,8 @@ export default function ExploreClient() {
 
   // ---- fetch employers for a country ----
   const loadEmployers = useCallback(async (name: string, cat: string) => {
+    // Group mode already holds every employer in memory — no round-trip.
+    if (group) { setEmployers((employersByCountry && employersByCountry[name]) || []); setLoadingEmp(false); return; }
     if (!API) { setEmployers(null); return; }
     setLoadingEmp(true);
     setEmployers(null);
@@ -181,7 +232,7 @@ export default function ExploreClient() {
     } finally {
       setLoadingEmp(false);
     }
-  }, []);
+  }, [group, employersByCountry]);
 
   // ---- province rendering ----
   const showProvinces = useCallback(async (name: string) => {
@@ -262,6 +313,7 @@ export default function ExploreClient() {
   // ---- init map (desktop/tablet only) ----
   useEffect(() => {
     if (!mounted || isMobile) return; // phones get the directory view, not the map
+    if (!groupReady) return; // in group mode, wait for the group's counts to load
     let cancelled = false;
     (async () => {
       const maplibregl: any = (await import("maplibre-gl")).default;
@@ -373,10 +425,10 @@ export default function ExploreClient() {
       provMarkersRef.current.forEach((m) => m.remove());
       if (mapRef.current) { mapRef.current.remove(); mapRef.current = null; }
     };
-  }, [mounted, isMobile]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [mounted, isMobile, groupReady]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const selFlag = selected ? flag(selected) : "";
-  const selCount = selected ? COUNTS[selected] || 0 : 0;
+  const selCount = selected ? effectiveCounts[selected] || 0 : 0;
 
   // ---- MOBILE: clean collapsible directory instead of the map ----
   if (mounted && isMobile) {
@@ -384,11 +436,11 @@ export default function ExploreClient() {
       <div className="ssm">
         <div className="ssm-hero">
           <div className="ssm-brand">◆ Sospana Sonke</div>
-          <div className="ssm-tag">Research · Opportunity · Impact</div>
+          <div className="ssm-tag">{groupMeta ? groupMeta.title : "Research · Opportunity · Impact"}</div>
           <div className="ssm-metrics">
+            <span><strong>{totals.employers.toLocaleString()}</strong> {groupMeta ? groupMeta.noun : "employers"}</span>
             <span><strong>{totals.countries}</strong> countries</span>
-            <span><strong>{totals.employers.toLocaleString()}</strong> employers</span>
-            <span><strong>6</strong> continents</span>
+            {!group && <span><strong>6</strong> continents</span>}
             {reviewSummary && reviewSummary.count > 0 ? (
               <a className="ssm-rate" href="/reviews">★ {reviewSummary.average.toFixed(1)} · {reviewSummary.count} review{reviewSummary.count === 1 ? "" : "s"}</a>
             ) : (
@@ -412,24 +464,33 @@ export default function ExploreClient() {
           aria-label="Search countries"
         />
 
-        <div className="ssm-chips">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.id || "all"}
-              className={"ssm-chip" + (category === cat.id ? " on" : "")}
-              onClick={() => setCategory(cat.id)}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
+        {!group && (
+          <div className="ssm-chips">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat.id || "all"}
+                className={"ssm-chip" + (category === cat.id ? " on" : "")}
+                onClick={() => setCategory(cat.id)}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="ssm-listhead">Countries ({filteredList.length})</div>
         <div className="ssm-tree">
-          {filteredList.map((c) => (
-            <CountryNode key={c.name} c={c} api={API} category={category} />
+          {group && !groupReady && <div className="ssm-muted">Loading {groupMeta?.noun || "employers"}…</div>}
+          {groupReady && filteredList.map((c) => (
+            <CountryNode
+              key={c.name}
+              c={c}
+              api={API}
+              category={category}
+              preEmployers={group ? (employersByCountry?.[c.name] || []) : undefined}
+            />
           ))}
-          {filteredList.length === 0 && <div className="ssm-muted">No countries match “{search}”.</div>}
+          {groupReady && filteredList.length === 0 && <div className="ssm-muted">No countries match “{search}”.</div>}
         </div>
 
         <div className="ssm-foot">
@@ -445,7 +506,7 @@ export default function ExploreClient() {
   return (
     <div className="ss-explore">
       <div ref={mapEl} className="ss-map-canvas" aria-label="Interactive map of the world" />
-      {!ready && <div className="ss-loading">Loading the world map…</div>}
+      {!ready && <div className="ss-loading">{group ? `Loading ${groupMeta?.noun || "employers"}…` : "Loading the world map…"}</div>}
 
       {/* top-left brand + collapse */}
       <div className="ss-brand">
@@ -487,19 +548,21 @@ export default function ExploreClient() {
         </aside>
       )}
 
-      {/* RIGHT floating filters */}
-      <aside className="ss-right">
-        <div className="ss-right-title">Filters</div>
-        {CATEGORIES.map((cat) => (
-          <button
-            key={cat.id || "all"}
-            className={"ss-filter" + (category === cat.id ? " is-active" : "")}
-            onClick={() => setCategory(cat.id)}
-          >
-            {cat.label}
-          </button>
-        ))}
-      </aside>
+      {/* RIGHT floating filters (homepage only; group pages are already filtered) */}
+      {!group && (
+        <aside className="ss-right">
+          <div className="ss-right-title">Filters</div>
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat.id || "all"}
+              className={"ss-filter" + (category === cat.id ? " is-active" : "")}
+              onClick={() => setCategory(cat.id)}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </aside>
+      )}
 
       {/* COUNTRY detail panel */}
       {selected && (
@@ -541,9 +604,10 @@ export default function ExploreClient() {
 
       {/* BOTTOM stats bar */}
       <div className="ss-bottom">
+        {groupMeta && <div className="ss-bottom-group"><strong>{groupMeta.title}</strong></div>}
+        <div><strong>{totals.employers.toLocaleString()}</strong> {groupMeta ? groupMeta.noun : "employers tracked"}</div>
         <div><strong>{totals.countries}</strong> countries</div>
-        <div><strong>{totals.employers.toLocaleString()}</strong> employers tracked</div>
-        <div><strong>6</strong> continents</div>
+        {!group && <div><strong>6</strong> continents</div>}
         {reviewSummary && reviewSummary.count > 0 ? (
           <a className="ss-rating" href="/reviews" title="Read and leave reviews">★ {reviewSummary.average.toFixed(1)} · {reviewSummary.count} review{reviewSummary.count === 1 ? "" : "s"}</a>
         ) : (
@@ -600,6 +664,8 @@ const CSS = `
 .ss-muted a{color:#5eead4}
 .ss-bottom{position:absolute;left:16px;right:16px;bottom:14px;z-index:14;display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:rgba(7,26,34,.7);border:1px solid rgba(94,234,212,.14);border-radius:14px;padding:10px 18px;backdrop-filter:blur(12px);font-size:.82rem;color:#bfeee6}
 .ss-bottom strong{color:#5eead4;font-size:1rem}
+.ss-bottom-group{color:#eafaf7}
+.ss-bottom-group strong{color:#eafaf7;font-size:.92rem;text-transform:none}
 .ss-bottom-note{margin-left:auto;color:#7fa7a3;font-size:.76rem}
 .ss-rating{display:inline-flex;align-items:center;gap:6px;color:#F5B301;font-weight:700;text-decoration:none;background:rgba(245,179,1,.12);border:1px solid rgba(245,179,1,.32);padding:5px 12px;border-radius:999px;font-size:.82rem}
 .ss-rating:hover{background:rgba(245,179,1,.22)}
