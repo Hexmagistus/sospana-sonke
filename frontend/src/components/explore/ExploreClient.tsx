@@ -267,11 +267,13 @@ export default function ExploreClient() {
         const applyDensity = () => {
           const z = map.getZoom();
           const mobile = typeof window !== "undefined" && window.innerWidth <= 760;
-          const minCount = !mobile ? 0 : z >= 4 ? 0 : z >= 3 ? 30 : z >= 2 ? 90 : 160;
+          const minCount = !mobile ? 0 : z >= 4 ? 0 : z >= 3 ? 20 : z >= 2 ? 70 : 140;
+          const flagOnly = mobile && z < 3.2;
           for (const mk of markersRef.current) {
             const el = mk.getElement() as HTMLElement;
             const cnt = Number(el.dataset.count || "0");
             el.style.display = minCount === 0 || cnt >= minCount ? "" : "none";
+            el.classList.toggle("ss-flagonly", flagOnly && cnt > 0);
           }
         };
         map.on("zoom", applyDensity);
@@ -452,6 +454,7 @@ const CSS = `
 .ss-marker-count{font-size:.68rem;font-weight:700;color:#05161e;background:#5eead4;padding:1px 6px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .ss-marker-empty{opacity:.55}
 .ss-marker-empty .ss-marker-flag{font-size:.9rem}
+.ss-flagonly .ss-marker-count{display:none}
 .ss-prov-label{font-size:.66rem;color:#bdeee7;background:rgba(5,22,30,.55);padding:1px 6px;border-radius:6px;border:1px solid rgba(94,234,212,.18);white-space:nowrap;pointer-events:none}
 .maplibregl-ctrl-group{background:rgba(7,26,34,.8)!important;border:1px solid rgba(94,234,212,.2)!important}
 .maplibregl-ctrl-group button+button{border-top:1px solid rgba(94,234,212,.15)!important}
