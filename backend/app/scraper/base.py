@@ -130,6 +130,11 @@ def detect_ats(url: str) -> tuple[str, dict]:
     from app.scraper.peoplesoft import is_peoplesoft_careers
     if is_peoplesoft_careers(url):
         return "peoplesoft", {"host": host}
+    # eRecruit / Neptune candidate sites ({tenant}.erecruit.co). The Browse
+    # index is JavaScript, but each category page is server-rendered HTML;
+    # the handler reads those instead of the empty index.
+    if host.endswith(".erecruit.co") and host not in ("www.erecruit.co", "erecruit.co"):
+        return "erecruit", {"host": host}
     # Still need a browser: SuccessFactors, Taleo, Jobvite, generic Workday
     # hosts that aren't the public candidate site. Render's free plan cannot
     # run Chromium, so these stay empty unless JS_RENDER_ENABLED is on.
@@ -203,6 +208,7 @@ def get_strategy(ats_type: str) -> ScrapeStrategy:
     from app.scraper.breezy import BreezyStrategy
     from app.scraper.pinpoint import PinpointStrategy
     from app.scraper.cihr import CihrStrategy
+    from app.scraper.erecruit import ERecruitStrategy
     from app.scraper.cornerstone import CornerstoneStrategy
     from app.scraper.mci import MciStrategy
     from app.scraper.peoplesoft import PeopleSoftStrategy
@@ -221,6 +227,7 @@ def get_strategy(ats_type: str) -> ScrapeStrategy:
         "breezy": BreezyStrategy(),
         "pinpoint": PinpointStrategy(),
         "cihr": CihrStrategy(),
+        "erecruit": ERecruitStrategy(),
         "cornerstone": CornerstoneStrategy(),
         "mci": MciStrategy(),
         "peoplesoft": PeopleSoftStrategy(),

@@ -49,8 +49,9 @@ export default function OpportunitiesTodayClient() {
   const allPosts = useMemo(() => {
     const auto = (data as { posts: Post[] }).posts;
     const manual = (manualData as { posts: Post[] }).posts;
-    const seen = new Set(auto.map((p) => `${p.employer}|${p.title}`.toLowerCase()));
-    const extra = manual.filter((p) => !seen.has(`${p.employer}|${p.title}`.toLowerCase()));
+    // Manual entries are a fallback: drop them for any employer the scraper now covers.
+    const autoEmployers = new Set(auto.map((p) => p.employer.trim().toLowerCase()));
+    const extra = manual.filter((p) => !autoEmployers.has(p.employer.trim().toLowerCase()));
     return [...auto, ...extra].filter((p) => !p.closingDate || p.closingDate >= today);
   }, [today]);
 
