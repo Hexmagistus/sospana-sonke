@@ -6,3 +6,5 @@ out/
 .env.production
 *.tsbuildinfo
 next-env.d.ts
+
+src/app/page.oldhome.tsx.bak
