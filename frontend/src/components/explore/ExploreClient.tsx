@@ -33,6 +33,69 @@ function flag(name: string): string {
   return COUNTRY_FLAGS[name] || "🏳️";
 }
 
+// One collapsible country row in the mobile directory. Employers are fetched
+// lazily the first time the row is opened (and refetched if the category
+// filter changes while it is open).
+function CountryNode({ c, api, category }: { c: { name: string; count: number; flag: string }; api: string; category: string }) {
+  const [open, setOpen] = useState(false);
+  const [emp, setEmp] = useState<Employer[] | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  const load = useCallback(async () => {
+    if (!api) { setEmp([]); return; }
+    setLoading(true);
+    try {
+      const params = new URLSearchParams({ country: c.name, limit: "25" });
+      if (category) params.set("group", category);
+      const res = await fetch(`${api}/companies?${params.toString()}`, { headers: { Accept: "application/json" } });
+      const data = res.ok ? await res.json() : [];
+      const rows: Employer[] = Array.isArray(data) ? data : data.companies || data.items || [];
+      setEmp(rows);
+    } catch {
+      setEmp([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [api, c.name, category]);
+
+  useEffect(() => { if (open) { setEmp(null); load(); } }, [category]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <details
+      className="ssm-node"
+      onToggle={(e) => {
+        const o = (e.currentTarget as HTMLDetailsElement).open;
+        setOpen(o);
+        if (o && emp === null && !loading) load();
+      }}
+    >
+      <summary className="ssm-sum">
+        <span className="ssm-flag">{c.flag}</span>
+        <span className="ssm-name">{c.name}</span>
+        {c.count > 0 && <span className="ssm-count">{c.count}</span>}
+        <span className="ssm-caret">▸</span>
+      </summary>
+      <div className="ssm-kids">
+        {loading && <div className="ssm-muted">Loading employers…</div>}
+        {!loading && emp && emp.length === 0 && (
+          <a className="ssm-muted" href={`/employers?country=${encodeURIComponent(c.name)}`}>Open the directory →</a>
+        )}
+        {!loading && emp && emp.map((e) => (
+          <div key={e.company_name} className="ssm-emp">
+            <span className="ssm-emp-name">{e.company_name}</span>
+            <span className="ssm-emp-meta">{e.source_type}</span>
+            {typeof e.open_vacancies === "number" && e.open_vacancies > 0 && <span className="ssm-emp-open">{e.open_vacancies} open</span>}
+            {e.careers_url && <a className="ssm-emp-link" href={e.careers_url} target="_blank" rel="noreferrer">Careers →</a>}
+          </div>
+        ))}
+        {!loading && emp && emp.length > 0 && (
+          <a className="ssm-all" href={`/employers?country=${encodeURIComponent(c.name)}`}>View all employers in {c.name} →</a>
+        )}
+      </div>
+    </details>
+  );
+}
+
 export default function ExploreClient() {
   const mapEl = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<any>(null);
@@ -55,6 +118,21 @@ export default function ExploreClient() {
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => { if (d && typeof d.count === "number") setReviewSummary({ average: d.average || 0, count: d.count || 0 }); })
       .catch(() => {});
+  }, []);
+
+  // On phones the world map is an unreadable mass of pins, so we swap it for a
+  // clean, collapsible country → employer directory (same pattern as the
+  // Opportunities page). The map is kept for tablets/desktop where it reads well.
+  const [mounted, setMounted] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+    const mq = window.matchMedia("(max-width: 760px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener?.("change", update);
+    window.addEventListener("resize", update);
+    return () => { mq.removeEventListener?.("change", update); window.removeEventListener("resize", update); };
   }, []);
 
   const countryList = useMemo(() => {
@@ -176,8 +254,9 @@ export default function ExploreClient() {
     if (selected) loadEmployers(selected, category);
   }, [category]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // ---- init map ----
+  // ---- init map (desktop/tablet only) ----
   useEffect(() => {
+    if (!mounted || isMobile) return; // phones get the directory view, not the map
     let cancelled = false;
     (async () => {
       const maplibregl: any = (await import("maplibre-gl")).default;
@@ -263,7 +342,9 @@ export default function ExploreClient() {
           markersRef.current.push(mk);
         }
         // Mobile declutter: at low zoom a small screen becomes a solid mass of pins,
-        // so show only the biggest-employer countries, revealing more as you zoom in.
+        // so (a) show only the biggest-employer countries and (b) drop the count
+        // badges to a bare flag — the badges are what overlap in dense regions like
+        // Europe. Everything is revealed again as you zoom in; desktop is untouched.
         const applyDensity = () => {
           const z = map.getZoom();
           const mobile = typeof window !== "undefined" && window.innerWidth <= 760;
@@ -287,10 +368,74 @@ export default function ExploreClient() {
       provMarkersRef.current.forEach((m) => m.remove());
       if (mapRef.current) { mapRef.current.remove(); mapRef.current = null; }
     };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [mounted, isMobile]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const selFlag = selected ? flag(selected) : "";
   const selCount = selected ? COUNTS[selected] || 0 : 0;
+
+  // ---- MOBILE: clean collapsible directory instead of the map ----
+  if (mounted && isMobile) {
+    return (
+      <div className="ssm">
+        <div className="ssm-hero">
+          <div className="ssm-brand">◆ Sospana Sonke</div>
+          <div className="ssm-tag">Research · Opportunity · Impact</div>
+          <div className="ssm-metrics">
+            <span><strong>{totals.countries}</strong> countries</span>
+            <span><strong>{totals.employers.toLocaleString()}</strong> employers</span>
+            <span><strong>6</strong> continents</span>
+            {reviewSummary && reviewSummary.count > 0 ? (
+              <a className="ssm-rate" href="/reviews">★ {reviewSummary.average.toFixed(1)} · {reviewSummary.count} review{reviewSummary.count === 1 ? "" : "s"}</a>
+            ) : (
+              <a className="ssm-rate" href="/reviews">★ Rate us</a>
+            )}
+          </div>
+        </div>
+
+        <nav className="ssm-links">
+          <a href="/employers">Employers</a>
+          <a href="/opportunities-today">Vacancies</a>
+          <a href="/government">Government</a>
+          <a href="/agent">Career Agent</a>
+        </nav>
+
+        <input
+          className="ssm-searchbox"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search countries…"
+          aria-label="Search countries"
+        />
+
+        <div className="ssm-chips">
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat.id || "all"}
+              className={"ssm-chip" + (category === cat.id ? " on" : "")}
+              onClick={() => setCategory(cat.id)}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="ssm-listhead">Countries ({filteredList.length})</div>
+        <div className="ssm-tree">
+          {filteredList.map((c) => (
+            <CountryNode key={c.name} c={c} api={API} category={category} />
+          ))}
+          {filteredList.length === 0 && <div className="ssm-muted">No countries match “{search}”.</div>}
+        </div>
+
+        <div className="ssm-foot">
+          Free · verified against official careers pages.<br />
+          Open on a larger screen for the interactive world map.
+        </div>
+
+        <style>{CSS}</style>
+      </div>
+    );
+  }
 
   return (
     <div className="ss-explore">
@@ -467,4 +612,41 @@ const CSS = `
   .ss-marker-flag{font-size:.95rem}
   .ss-marker-count{font-size:.6rem;padding:1px 5px}
 }
+
+/* ---- MOBILE directory (clean collapsible tree, no map) ---- */
+.ssm{background:#05161e;color:#e6f6f4;min-height:100vh;padding:16px 14px 48px;font-family:var(--font-text,system-ui,sans-serif);-webkit-tap-highlight-color:transparent}
+.ssm-hero{padding:4px 2px 10px}
+.ssm-brand{font-family:var(--font-display,system-ui);font-weight:700;color:#5eead4;font-size:1.35rem;line-height:1.1}
+.ssm-tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#7fa7a3;margin-top:4px}
+.ssm-metrics{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:.8rem;color:#bfeee6;align-items:center}
+.ssm-metrics strong{color:#5eead4;font-size:.95rem}
+.ssm-rate{color:#F5B301;font-weight:700;text-decoration:none;background:rgba(245,179,1,.12);border:1px solid rgba(245,179,1,.3);padding:3px 11px;border-radius:999px;font-size:.78rem}
+.ssm-links{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.ssm-links a{font-size:.8rem;color:#bfeee6;text-decoration:none;background:rgba(255,255,255,.05);padding:8px 13px;border-radius:999px;border:1px solid rgba(94,234,212,.14)}
+.ssm-searchbox{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(94,234,212,.2);border-radius:12px;padding:13px 14px;color:#e6f6f4;outline:none;font-size:1rem;-webkit-appearance:none}
+.ssm-searchbox::placeholder{color:#7fa7a3}
+.ssm-chips{display:flex;gap:6px;overflow-x:auto;padding:12px 2px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ssm-chips::-webkit-scrollbar{display:none}
+.ssm-chip{flex:0 0 auto;background:rgba(255,255,255,.04);border:1px solid rgba(94,234,212,.12);color:#cdeee8;padding:8px 13px;border-radius:999px;font-size:.8rem;white-space:nowrap}
+.ssm-chip.on{background:rgba(94,234,212,.2);color:#fff;border-color:rgba(94,234,212,.4)}
+.ssm-listhead{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#7fa7a3;margin:8px 2px 10px}
+.ssm-tree{display:flex;flex-direction:column;gap:7px}
+.ssm-node{background:rgba(7,26,34,.6);border:1px solid rgba(94,234,212,.12);border-radius:12px;overflow:hidden}
+.ssm-node[open]{border-color:rgba(94,234,212,.3);background:rgba(7,26,34,.8)}
+.ssm-sum{display:flex;align-items:center;gap:11px;padding:14px;cursor:pointer;list-style:none;font-size:.98rem}
+.ssm-sum::-webkit-details-marker{display:none}
+.ssm-flag{font-size:1.2rem}
+.ssm-name{flex:1}
+.ssm-count{font-size:.74rem;color:#5eead4;background:rgba(94,234,212,.12);padding:2px 9px;border-radius:999px}
+.ssm-caret{color:#5eead4;transition:transform .2s;font-size:.78rem}
+.ssm-node[open] .ssm-caret{transform:rotate(90deg)}
+.ssm-kids{padding:0 12px 12px;display:flex;flex-direction:column;gap:7px}
+.ssm-emp{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;background:rgba(255,255,255,.03);border:1px solid rgba(94,234,212,.08);border-radius:10px;padding:10px 12px}
+.ssm-emp-name{font-size:.88rem;font-weight:600;color:#eafaf7;flex:1 1 100%}
+.ssm-emp-meta{font-size:.72rem;color:#9ec9c2;text-transform:capitalize}
+.ssm-emp-open{font-size:.72rem;color:#05161e;background:#5eead4;font-weight:700;padding:1px 8px;border-radius:999px}
+.ssm-emp-link{font-size:.76rem;color:#5eead4;text-decoration:none;margin-left:auto}
+.ssm-all{font-size:.82rem;color:#5eead4;text-decoration:none;font-weight:600;padding:5px 2px}
+.ssm-muted{color:#9ec9c2;font-size:.84rem;text-decoration:none;display:inline-block}
+.ssm-foot{margin-top:22px;font-size:.74rem;color:#6f9893;text-align:center;line-height:1.6}
 `;
