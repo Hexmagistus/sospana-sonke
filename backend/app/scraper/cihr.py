@@ -175,16 +175,55 @@ def _fetch_same_host(client: httpx.Client, url: str) -> tuple[str, str]:
     return final, resp.text
 
 
+def _constructed_jobsearch_urls(url: str) -> list[str]:
+    """Standard job-search URLs for a tenant whose configured link is a bare
+    landing page with no in-HTML jobsearch link to hop through (the nav on some
+    tenants is injected by JavaScript, so it never appears in the raw markup)."""
+    parts = urlparse(url if "://" in url else "https://" + url)
+    root = f"{parts.scheme}://{parts.netloc}"
+    query = "?controller=Page&name=jobsearch"
+    path = parts.path or "/"
+    last = path.rsplit("/", 1)[-1]
+    base_dir = path.rsplit("/", 1)[0] if "." in last else path.rstrip("/")
+    out: list[str] = []
+
+    def add(candidate: str) -> None:
+        if candidate not in out:
+            out.append(candidate)
+
+    if base_dir:
+        add(f"{root}{base_dir}/index.php{query}")
+    add(f"{root}/applicant/index.php{query}")
+    add(f"{root}/index.php{query}")
+    add(f"{root}/{query}")
+    return out
+
+
 def _page_with_widget(client: httpx.Client, url: str, hops: int = 1) -> tuple[str, str]:
     final, page = _fetch_same_host(client, url)
     if _parse_widget(page) is not None:
         return final, page
-    if hops <= 0:
-        raise ValueError("ci.hr page has no listings widget")
-    hop = _jobsearch_url(page, final)
-    if not hop:
-        raise ValueError("ci.hr page has no listings widget")
-    return _page_with_widget(client, hop, hops=0)
+    if hops > 0:
+        hop = _jobsearch_url(page, final)
+        if hop:
+            try:
+                return _page_with_widget(client, hop, hops=0)
+            except ValueError:
+                pass
+    # Fallback: the configured URL is a bare landing page and no in-HTML
+    # jobsearch link was found. Try the platform's standard jobsearch URLs
+    # directly so bare-URL tenants (SANBS, NWU, WSU, AGSA, Assore, Adapt IT…)
+    # still resolve to their job list.
+    for candidate in _constructed_jobsearch_urls(url):
+        if candidate in (url, final):
+            continue
+        try:
+            cand_final, cand_page = _fetch_same_host(client, candidate)
+        except Exception:
+            continue
+        if _parse_widget(cand_page) is not None:
+            return cand_final, cand_page
+    raise ValueError("ci.hr page has no listings widget")
 
 
 def _collect(client: httpx.Client, page_url: str, widget: dict) -> list[RawVacancy]:
