@@ -31,3 +31,8 @@ backend/test_sospana.db
 # Uploaded CVs and generated documents (personal data) - never commit
 backend/storage/
 storage/
+
+# Claude build-repro temp artifacts
+frontend-src.tgz
+frontend-src.tgz.del-*
+*.stale-*
