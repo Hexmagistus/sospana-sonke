@@ -134,7 +134,7 @@ def list_companies(
         query = query.filter(Company.id.in_(id_list))
     if active is not None:
         query = query.filter(Company.active == active)
-    if user.role != "admin":
+    if user is None or user.role != "admin":
         scoped = bool(source_type or group or country or (q and q.strip()) or ids)
         limit = min(limit, _USER_MAX_ROWS if scoped else _UNSCOPED_USER_MAX_ROWS)
     query = query.order_by(Company.company_name).offset(offset).limit(limit)
