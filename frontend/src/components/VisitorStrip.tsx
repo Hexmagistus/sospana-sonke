@@ -54,7 +54,7 @@ export default function VisitorStrip() {
       className="w-full border-b border-[#FCC033] bg-[#FFF4D1] px-3 py-1 text-center text-xs font-semibold text-[#1F2328] sm:text-sm"
       title="Approximate. Counted per browser, no personal data stored."
     >
-      👥 <span className="tabular-nums">{data.visitors.toLocaleString("en-ZA")}</span> visitors ·{" "}
+      👥 <span className="tabular-nums">{data.visitors.toLocaleString("en-ZA")}</span> unique visitors ·{" "}
       <span className="tabular-nums">{data.views.toLocaleString("en-ZA")}</span> page views
       {sinceLabel(data.since)}
     </div>
