@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import data from "@/data/opportunitiesToday.json";
+import manualData from "@/data/manualVacancies.json";
 import { PROVINCES, provinceOf } from "@/lib/province";
 import { WHATSAPP_CHANNEL_URL } from "@/lib/social";
 
@@ -45,10 +46,13 @@ type CatNode = { cat: string; count: number; employers: EmpNode[] };
 export default function OpportunitiesTodayClient() {
   const today = todaySA();
   const date = (data as { date: string }).date;
-  const allPosts = useMemo(
-    () => (data as { posts: Post[] }).posts.filter((p) => !p.closingDate || p.closingDate >= today),
-    [today],
-  );
+  const allPosts = useMemo(() => {
+    const auto = (data as { posts: Post[] }).posts;
+    const manual = (manualData as { posts: Post[] }).posts;
+    const seen = new Set(auto.map((p) => `${p.employer}|${p.title}`.toLowerCase()));
+    const extra = manual.filter((p) => !seen.has(`${p.employer}|${p.title}`.toLowerCase()));
+    return [...auto, ...extra].filter((p) => !p.closingDate || p.closingDate >= today);
+  }, [today]);
 
   const [q, setQ] = useState("");
   const [prov, setProv] = useState("");
