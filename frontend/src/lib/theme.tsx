@@ -32,25 +32,20 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   // `stored` is the visitor's choice; the attribute on <html> is effectiveTheme(): the entry
   // flow (landing, login, register ...) is always bright, see lib/entryFlow.ts.
   const pathname = usePathname();
-  const [stored, setStored] = useState<Theme>("light");
+  // Dark is the default across the site (owner request); the entry flow stays
+  // bright via effectiveTheme(). An explicit saved choice still wins.
+  const [stored, setStored] = useState<Theme>("dark");
   const [ready, setReady] = useState(false);
-  const [followSystem, setFollowSystem] = useState(true);
+  const [followSystem, setFollowSystem] = useState(false);
 
   useEffect(() => {
-    let explicit = false;
     try {
       const v = window.localStorage.getItem(STORAGE_KEY);
-      if (v === "dark" || v === "light") {
-        setStored(v);
-        explicit = true;
-        setFollowSystem(false);
-      } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        setStored("dark");
-      }
+      if (v === "dark" || v === "light") setStored(v);
     } catch {
-      /* private mode: keep the default */
+      /* private mode: keep the dark default */
     }
-    if (!explicit) setFollowSystem(true);
+    setFollowSystem(false);
     setReady(true);
   }, []);
 
@@ -62,9 +57,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return () => media.removeEventListener("change", apply);
   }, [followSystem]);
 
-  // Light-only site: never apply dark, whatever was saved or the OS prefers.
-  void effectiveTheme(pathname, stored);
-  const theme: Theme = "light";
+  // Dark by default everywhere except the bright entry flow (landing/login/…).
+  const theme: Theme = effectiveTheme(pathname, stored);
   useEffect(() => {
     // Leave the bootstrap script's attribute alone until we know the saved choice,
     // so a system dark theme does not flash light on the first paint.

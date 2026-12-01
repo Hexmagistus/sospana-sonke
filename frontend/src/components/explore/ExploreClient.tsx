@@ -12,6 +12,16 @@ import type { Company } from "@/lib/types";
 import oppData from "@/data/opportunitiesToday.json";
 import manualVac from "@/data/manualVacancies.json";
 import { PROVINCES, provinceOf } from "@/lib/province";
+import HolidayTicker from "@/components/HolidayTicker";
+import worldObs from "@/data/worldObservances.json";
+
+type WObs = { date: string; name: string; emoji: string; blurb: string };
+const W_OBS: WObs[] = (worldObs as { observances: WObs[] }).observances || [];
+function todayObservances(): WObs[] {
+  const d = new Date();
+  const k = `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return W_OBS.filter((o) => o.date === k);
+}
 
 // Open roles by province, for the "click a province to see what's in it" panel.
 // Province is derived from each role's free-text location (South Africa only;
@@ -57,6 +67,66 @@ function flag(name: string): string {
   return COUNTRY_FLAGS[name] || "🏳️";
 }
 
+// One collapsible country row in the mobile directory. Employers load lazily on
+// first open (or come pre-loaded in group mode).
+function CountryNode({ c, api, category, preEmployers }: { c: { name: string; count: number; flag: string }; api: string; category: string; preEmployers?: Employer[] }) {
+  const [open, setOpen] = useState(false);
+  const [emp, setEmp] = useState<Employer[] | null>(preEmployers ?? null);
+  const [loading, setLoading] = useState(false);
+
+  const load = useCallback(async () => {
+    if (preEmployers) { setEmp(preEmployers); return; }
+    if (!api) { setEmp([]); return; }
+    setLoading(true);
+    try {
+      const params = new URLSearchParams({ country: c.name, limit: "60" });
+      if (category) params.set("group", category);
+      const res = await fetch(`${api}/companies?${params.toString()}`, { headers: { Accept: "application/json" } });
+      const data = res.ok ? await res.json() : [];
+      const rows: Employer[] = Array.isArray(data) ? data : data.companies || data.items || [];
+      setEmp(rows);
+    } catch {
+      setEmp([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [api, c.name, category, preEmployers]);
+
+  useEffect(() => { if (open) { setEmp(null); load(); } }, [category]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const openTotal = emp ? emp.reduce((s, e) => s + (e.open_vacancies || 0), 0) : 0;
+
+  return (
+    <details className="ssm-node" onToggle={(e) => { const o = (e.currentTarget as HTMLDetailsElement).open; setOpen(o); if (o && emp === null && !loading) load(); }}>
+      <summary className="ssm-sum">
+        <span className="ssm-flag">{c.flag}</span>
+        <span className="ssm-name">{c.name}</span>
+        {c.count > 0 && <span className="ssm-count">{c.count}</span>}
+        <span className="ssm-caret">▸</span>
+      </summary>
+      <div className="ssm-kids">
+        {loading && <div className="ssm-muted">Loading employers…</div>}
+        {!loading && emp && emp.length === 0 && (
+          <a className="ssm-muted" href={`/employers?country=${encodeURIComponent(c.name)}`}>Open the directory →</a>
+        )}
+        {!loading && emp && emp.map((e) => (
+          <div key={e.company_name} className="ssm-emp">
+            <span className="ssm-emp-name">{e.company_name}</span>
+            <span className="ssm-emp-meta">{e.source_type}</span>
+            {typeof e.open_vacancies === "number" && e.open_vacancies > 0 && <span className="ssm-emp-open">{e.open_vacancies} open</span>}
+            {e.careers_url && <a className="ssm-emp-link" href={e.careers_url} target="_blank" rel="noreferrer">Careers →</a>}
+          </div>
+        ))}
+        {!loading && emp && emp.length > 0 && (
+          <a className="ssm-all" href={`/employers?country=${encodeURIComponent(c.name)}`}>
+            View all employers in {c.name}{openTotal > 0 ? ` — ${openTotal} open` : ""} →
+          </a>
+        )}
+      </div>
+    </details>
+  );
+}
+
 export default function ExploreClient({ group }: { group?: GroupName } = {}) {
   const groupMeta = group ? groupByName(group) : null;
   const mapEl = useRef<HTMLDivElement | null>(null);
@@ -83,10 +153,20 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
       .catch(() => {});
   }, []);
 
-  // Render the map only after hydration (phones use the same desktop map view,
-  // so there is no separate mobile branch — nothing is withheld on mobile).
+  // Phones get a clean collapsible country directory by default — the world map
+  // is an unreadable mass of pins on a small screen. A button opens the full
+  // interactive map (with provinces) for anyone who wants it, so nothing is lost.
   const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
+  const [isMobile, setIsMobile] = useState(false);
+  const [mobileMapOpen, setMobileMapOpen] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+    const mq = window.matchMedia("(max-width: 760px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener?.("change", update);
+    return () => mq.removeEventListener?.("change", update);
+  }, []);
 
   // Group mode (/government, /universities, …): fetch that group's employers
   // once and derive country counts + per-country employer lists from them, so
@@ -267,6 +347,7 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
   // ---- init map (desktop/tablet only) ----
   useEffect(() => {
     if (!mounted) return; // run after hydration
+    if (isMobile && !mobileMapOpen) return; // phones default to the directory, not the map
     if (!groupReady) return; // in group mode, wait for the group's counts to load
     let cancelled = false;
     (async () => {
@@ -386,18 +467,90 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
       provMarkersRef.current.forEach((m) => m.remove());
       if (mapRef.current) { mapRef.current.remove(); mapRef.current = null; }
     };
-  }, [mounted, groupReady]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [mounted, isMobile, mobileMapOpen, groupReady]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const selFlag = selected ? flag(selected) : "";
   const selCount = selected ? effectiveCounts[selected] || 0 : 0;
 
+  // ---- MOBILE: clean collapsible directory (the map is one tap away) ----
+  if (mounted && isMobile && !mobileMapOpen) {
+    return (
+      <div className="ssm">
+        <div className="ssm-hero">
+          <div className="ssm-brand">◆ Sospana Sonke</div>
+          <div className="ssm-tag">{groupMeta ? groupMeta.title : "Research · Opportunity · Impact"}</div>
+          <div className="ssm-metrics">
+            <span><strong>{totals.employers.toLocaleString()}</strong> {groupMeta ? groupMeta.noun : "employers"}</span>
+            <span><strong>{totals.countries}</strong> countries</span>
+            {!group && <span><strong>6</strong> continents</span>}
+            {reviewSummary && reviewSummary.count > 0 ? (
+              <a className="ssm-rate" href="/reviews">★ {reviewSummary.average.toFixed(1)} · {reviewSummary.count} review{reviewSummary.count === 1 ? "" : "s"}</a>
+            ) : (
+              <a className="ssm-rate" href="/reviews">★ Rate us</a>
+            )}
+          </div>
+        </div>
+
+        {todayObservances().length > 0 && (
+          <a className="ssm-todaybar" href="/holidays">
+            <span className="ssm-today-tag">Today</span>
+            <span className="ssm-today-name">{todayObservances()[0].emoji} {todayObservances().map((o) => o.name).join(" · ")}</span>
+            <span className="ssm-today-go">→</span>
+          </a>
+        )}
+
+        <button className="ssm-mapbtn" onClick={() => { setLeftOpen(false); setMobileMapOpen(true); }}>🗺️ Open the interactive map</button>
+
+        <nav className="ssm-links">
+          <a href="/employers">Employers</a>
+          <a href="/opportunities-today">Vacancies</a>
+          <a href="/holidays">Holidays</a>
+          <a href="/agent">Career Agent</a>
+        </nav>
+
+        <input
+          className="ssm-searchbox"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search countries…"
+          aria-label="Search countries"
+        />
+
+        {!group && (
+          <div className="ssm-chips">
+            {CATEGORIES.map((cat) => (
+              <button key={cat.id || "all"} className={"ssm-chip" + (category === cat.id ? " on" : "")} onClick={() => setCategory(cat.id)}>{cat.label}</button>
+            ))}
+          </div>
+        )}
+
+        <div className="ssm-listhead">Countries ({filteredList.length})</div>
+        <div className="ssm-tree">
+          {group && !groupReady && <div className="ssm-muted">Loading {groupMeta?.noun || "employers"}…</div>}
+          {groupReady && filteredList.map((c) => (
+            <CountryNode key={c.name} c={c} api={API} category={category} preEmployers={group ? (employersByCountry?.[c.name] || []) : undefined} />
+          ))}
+          {groupReady && filteredList.length === 0 && <div className="ssm-muted">No countries match “{search}”.</div>}
+        </div>
+
+        <div className="ssm-foot">Free · verified against official careers pages.</div>
+
+        <style>{CSS}</style>
+      </div>
+    );
+  }
+
   return (
     <div className="ss-explore">
       <div ref={mapEl} className="ss-map-canvas" aria-label="Interactive map of the world" />
+      {isMobile && mobileMapOpen && (
+        <button className="ss-mobile-back" onClick={() => setMobileMapOpen(false)}>‹ List</button>
+      )}
       {!ready && <div className="ss-loading">{group ? `Loading ${groupMeta?.noun || "employers"}…` : "Loading the world map…"}</div>}
+      {!group && <HolidayTicker />}
 
-      {/* top-left brand + collapse */}
-      <div className="ss-brand">
+      {/* top-left brand + collapse (hidden on mobile where the Back pill sits) */}
+      <div className="ss-brand" style={isMobile && mobileMapOpen ? { display: "none" } : undefined}>
         <a href="/" className="ss-brand-link">◆ Sospana Sonke</a>
         <button className="ss-collapse" onClick={() => setLeftOpen((v) => !v)} aria-label="Toggle panel">
           {leftOpen ? "‹" : "›"}
@@ -624,6 +777,13 @@ const CSS = `
 .ssm-rate{color:#F5B301;font-weight:700;text-decoration:none;background:rgba(245,179,1,.12);border:1px solid rgba(245,179,1,.3);padding:3px 11px;border-radius:999px;font-size:.78rem}
 .ssm-links{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .ssm-links a{font-size:.8rem;color:#bfeee6;text-decoration:none;background:rgba(255,255,255,.05);padding:8px 13px;border-radius:999px;border:1px solid rgba(94,234,212,.14)}
+.ssm-todaybar{display:flex;align-items:center;gap:9px;margin-top:12px;background:linear-gradient(90deg,rgba(245,179,1,.16),rgba(94,234,212,.1));border:1px solid rgba(245,179,1,.4);border-radius:12px;padding:10px 12px;text-decoration:none;color:#eafaf7}
+.ssm-today-tag{flex:0 0 auto;font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:#05161e;background:#F5B301;padding:2px 8px;border-radius:999px}
+.ssm-today-name{flex:1;font-size:.86rem;font-weight:600}
+.ssm-today-go{color:#F5B301}
+.ssm-mapbtn{display:block;width:100%;margin:12px 0 2px;background:linear-gradient(90deg,rgba(94,234,212,.2),rgba(45,212,191,.1));border:1px solid rgba(94,234,212,.4);color:#eafaf7;padding:13px 14px;border-radius:12px;font-size:.95rem;font-weight:600;cursor:pointer}
+.ssm-mapbtn:active{opacity:.85}
+.ss-mobile-back{position:absolute;top:16px;left:16px;z-index:25;background:rgba(5,22,30,.82);border:1px solid rgba(94,234,212,.32);color:#5eead4;border-radius:999px;padding:9px 16px;font-size:.9rem;font-weight:600;cursor:pointer;backdrop-filter:blur(8px)}
 .ssm-searchbox{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(94,234,212,.2);border-radius:12px;padding:13px 14px;color:#e6f6f4;outline:none;font-size:1rem;-webkit-appearance:none}
 .ssm-searchbox::placeholder{color:#7fa7a3}
 .ssm-chips{display:flex;gap:6px;overflow-x:auto;padding:12px 2px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
