@@ -19,6 +19,7 @@ const COUNTRIES = publicCountries().map((c) => ({
 
 // Account pages only; the public header row lists countries instead.
 const LINKS = [
+  { href: "/launchpad", label: "Launchpad" },
   { href: "/explore", label: "Explore Africa" },
   { href: "/reviews", label: "Reviews" },
   { href: "/security", label: "Security" },

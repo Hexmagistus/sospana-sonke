@@ -36,3 +36,7 @@ storage/
 frontend-src.tgz
 frontend-src.tgz.del-*
 *.stale-*
+
+# local launchpad snapshot/scratch (not part of the app)
+Sospana-Application-Launchpad.html
+launchpad-data.json
