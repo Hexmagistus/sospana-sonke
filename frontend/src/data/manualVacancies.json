@@ -1,13 +1,87 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-07",
   "note": "Browser-verified vacancies for employers whose careers pages are JavaScript/ATS apps the automated scanner cannot read (e.g. eRecruit, Workday). Each role was confirmed live on the employer's own careers site on its 'verified' date. This file is merged into Opportunities Today and is NOT overwritten by the daily snapshot refresh.",
   "posts": [
-    { "employer": "Rand Water", "title": "Gardener", "location": "Vereeniging, Gauteng", "closingDate": "2026-12-06", "category": "State-owned companies", "url": "https://randwater.erecruit.co/candidateapp/jobs/browse/", "verified": "2026-11-30" },
-    { "employer": "Rand Water", "title": "Accounts Assistant (K Hay band)", "location": "Three Rivers East, Vereeniging, Gauteng", "closingDate": "2026-12-07", "category": "State-owned companies", "url": "https://randwater.erecruit.co/candidateapp/jobs/browse/", "verified": "2026-11-30" },
-    { "employer": "Rand Water", "title": "Water Quality Advisor – WTW/WWTW (2-year fixed-term)", "location": "Johannesburg, Gauteng", "closingDate": "2026-11-30", "category": "State-owned companies", "url": "https://randwater.erecruit.co/candidateapp/jobs/browse/", "verified": "2026-11-30" },
-    { "employer": "Rand Water", "title": "Workshop Assistant – Plumbing (A2 Operator)", "location": "Three Rivers East, Vereeniging, Gauteng", "closingDate": "2026-12-07", "category": "State-owned companies", "url": "https://randwater.erecruit.co/candidateapp/jobs/browse/", "verified": "2026-11-30" },
-    { "employer": "Rand Water", "title": "Instrument Mechanician (2-year fixed-term)", "location": "Johannesburg, Gauteng", "closingDate": "2026-11-30", "category": "State-owned companies", "url": "https://randwater.erecruit.co/candidateapp/jobs/browse/", "verified": "2026-11-30" },
-    { "employer": "Rand Water", "title": "Water Quality Advisor – Reticulation (2-year fixed-term)", "location": "Johannesburg, Gauteng", "closingDate": "2026-11-30", "category": "State-owned companies", "url": "https://randwater.erecruit.co/candidateapp/jobs/browse/", "verified": "2026-11-30" },
-    { "employer": "Rand Water", "title": "Business Compliance Officer", "location": "Glenvista, Gauteng", "closingDate": "2026-12-07", "category": "State-owned companies", "url": "https://randwater.erecruit.co/candidateapp/jobs/browse/", "verified": "2026-11-30" }
+    {
+      "employer": "Rand Water",
+      "title": "Risk and Accounting Officer (re-advert)",
+      "location": "Glenvista",
+      "closingDate": "2026-12-17",
+      "category": "State-owned companies",
+      "url": "https://randwater.erecruit.co/candidateapp/jobs/browse",
+      "verified": "2026-12-07"
+    },
+    {
+      "employer": "Rand Water",
+      "title": "Accounts Assistant (K Hay band)",
+      "location": "Three Rivers East, Vereeniging",
+      "closingDate": "2026-12-07",
+      "category": "State-owned companies",
+      "url": "https://randwater.erecruit.co/candidateapp/jobs/browse",
+      "verified": "2026-12-07"
+    },
+    {
+      "employer": "Rand Water",
+      "title": "Business Compliance Officer",
+      "location": "Glenvista",
+      "closingDate": "2026-12-07",
+      "category": "State-owned companies",
+      "url": "https://randwater.erecruit.co/candidateapp/jobs/browse",
+      "verified": "2026-12-07"
+    },
+    {
+      "employer": "Rand Water",
+      "title": "Maintenance System Administrator (M Hay band)",
+      "location": "Three Rivers East, Vereeniging",
+      "closingDate": "2026-12-08",
+      "category": "State-owned companies",
+      "url": "https://randwater.erecruit.co/candidateapp/jobs/browse",
+      "verified": "2026-12-07"
+    },
+    {
+      "employer": "Rand Water",
+      "title": "Senior Process Control Assistant: Monitoring (J Hay band)",
+      "location": "Three Rivers East, Vereeniging",
+      "closingDate": "2026-12-11",
+      "category": "State-owned companies",
+      "url": "https://randwater.erecruit.co/candidateapp/jobs/browse",
+      "verified": "2026-12-07"
+    },
+    {
+      "employer": "Rand Water",
+      "title": "Artisan Assistant: Electrical (I Hay band)",
+      "location": "Three Rivers East, Vereeniging",
+      "closingDate": "2026-12-08",
+      "category": "State-owned companies",
+      "url": "https://randwater.erecruit.co/candidateapp/jobs/browse",
+      "verified": "2026-12-07"
+    },
+    {
+      "employer": "Rand Water",
+      "title": "Process Control Assistant: Water Purification (I Hay band) x2",
+      "location": "Three Rivers East, Vereeniging",
+      "closingDate": "2026-12-11",
+      "category": "State-owned companies",
+      "url": "https://randwater.erecruit.co/candidateapp/jobs/browse",
+      "verified": "2026-12-07"
+    },
+    {
+      "employer": "Rand Water",
+      "title": "Instrument Assistant (M Hay band)",
+      "location": "Three Rivers East, Vereeniging",
+      "closingDate": "2026-12-08",
+      "category": "State-owned companies",
+      "url": "https://randwater.erecruit.co/candidateapp/jobs/browse",
+      "verified": "2026-12-07"
+    },
+    {
+      "employer": "Rand Water",
+      "title": "Workshop Assistant: Plumbing (A2 Operator)",
+      "location": "Three Rivers East, Vereeniging",
+      "closingDate": "2026-12-07",
+      "category": "State-owned companies",
+      "url": "https://randwater.erecruit.co/candidateapp/jobs/browse",
+      "verified": "2026-12-07"
+    }
   ]
 }
