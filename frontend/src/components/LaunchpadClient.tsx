@@ -31,25 +31,28 @@ function catRank(c: string) {
 type EmpNode = { emp: string; posts: Post[]; urls: string[] };
 type CatNode = { cat: string; count: number; employers: EmpNode[] };
 
-/** Open a list of URLs in new tabs, de-duped and staggered so pop-up blockers
- *  are gentler. The first opens immediately on the user's click (always allowed);
- *  the rest follow and may need pop-ups to be allowed for the site. */
+/** Open a list of URLs as new tabs, de-duped. All opens happen synchronously
+ *  inside the click so the browser keeps treating them as user-initiated —
+ *  a timer/delay would make every tab after the first get blocked. If pop-ups
+ *  aren't allowed yet, only the first opens; the user allows pop-ups once and
+ *  clicks again. Tabs (not feature windows) are less likely to be blocked. */
 function openUrls(urls: string[], onResult: (msg: string) => void) {
   const uniq = [...new Set(urls)].filter(Boolean);
   if (!uniq.length) return;
-  window.open(uniq[0], "_blank", "noopener");
-  let blocked = false;
-  uniq.slice(1).forEach((u, k) => {
-    setTimeout(() => {
-      const w = window.open(u, "_blank", "noopener");
-      if (!w) blocked = true;
-    }, (k + 1) * 300);
-  });
-  setTimeout(() => {
-    onResult(blocked
-      ? "Allow pop-ups for this site, then press the button again"
-      : `Opened ${uniq.length} page${uniq.length > 1 ? "s" : ""}`);
-  }, uniq.length * 300 + 200);
+  let opened = 0;
+  let blocked = 0;
+  for (const u of uniq) {
+    const w = window.open(u, "_blank");
+    if (w) { try { w.opener = null; } catch { /* ignore */ } opened++; }
+    else blocked++;
+  }
+  if (blocked > 0 && opened <= 1) {
+    onResult('Browser blocked the extra tabs — click the pop-up icon in the address bar, choose "Always allow", then press Open all again');
+  } else if (blocked > 0) {
+    onResult(`Opened ${opened}, ${blocked} blocked — allow pop-ups and try again`);
+  } else {
+    onResult(`Opened ${opened} page${opened > 1 ? "s" : ""}`);
+  }
 }
 
 export default function LaunchpadClient() {
