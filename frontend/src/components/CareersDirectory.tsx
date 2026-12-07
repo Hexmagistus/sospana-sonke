@@ -1,5 +1,6 @@
 import Link from "next/link";
 import OpportunitiesTodayLink from "./OpportunitiesTodayLink";
+import LaunchpadLink from "./LaunchpadLink";
 import JobAlertsLink from "./JobAlertsLink";
 import { WhatsAppIcon } from "./WhatsAppChannel";
 import { WHATSAPP_CHANNEL_URL } from "@/lib/social";
@@ -61,6 +62,7 @@ export default function CareersDirectory({ flag, title, cats, wmKey }: { flag: s
         </a>
       </div>
       {wmKey === "sa-careers" && <OpportunitiesTodayLink className="mb-4" />}
+      {wmKey === "sa-careers" && <LaunchpadLink className="mb-4" />}
       {wmKey === "sa-careers" && <JobAlertsLink className="mb-6" />}
       <div className="space-y-4">
         {shown.map((c, i) => {
