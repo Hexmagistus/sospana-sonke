@@ -1,16 +1,7 @@
-import type { Metadata } from "next";
-import LaunchpadClient from "@/components/LaunchpadClient";
+import { redirect } from "next/navigation";
 
-// Static data (no database/backend). Re-rendered hourly so posts whose closing
-// date has passed drop off; the data files themselves are refreshed daily.
-export const revalidate = 3600;
-
-export const metadata: Metadata = {
-  title: "Application Launchpad | Sospana Sonke",
-  description:
-    "Open every open South African vacancy's application page in one click. Pick an employer and open all its roles, or select roles across employers and open them together. Free, no login.",
-};
-
+// The Application Launchpad has been retired to keep the platform focused on
+// core content. Any existing links to /launchpad now land on the homepage.
 export default function LaunchpadPage() {
-  return <LaunchpadClient />;
+  redirect("/");
 }
