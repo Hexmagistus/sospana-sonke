@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/lib/theme";
 import { THEME_BOOTSTRAP_SCRIPT } from "@/lib/themeBootstrap";
 import Nav from "@/components/Nav";
 import MobileBottomNav from "@/components/MobileBottomNav";
+import SosoChat from "@/components/SosoChat";
 import MusicDock from "@/components/MusicDock";
 import PwaRegister from "@/components/PwaRegister";
 import PolicyConsent from "@/components/PolicyConsent";
@@ -235,6 +236,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </footer>
             <PwaExtras />
             <MobileBottomNav />
+            <SosoChat />
             <PolicyConsent />
             <TaggingChoiceBanner />
             <MentionPopup />
