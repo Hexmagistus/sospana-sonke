@@ -99,19 +99,30 @@ class ERecruitStrategy(ScrapeStrategy):
         base = _base(source.url)
         index = request_with_backoff(client, f"{base}/candidateapp/jobs/categories/")
         index.raise_for_status()
-        category_ids = _parse_categories(index.text)
-        if not category_ids:
-            # No open categories (or the listing moved); nothing to store.
-            return []
+
         seen: dict[str, RawVacancy] = {}
         order: list[str] = []
-        for guid in category_ids:
-            resp = request_with_backoff(client, f"{base}/candidateapp/Jobs/Categories/c/{guid}")
-            resp.raise_for_status()
-            for row in _parse_rows(resp.text, base):
+
+        def take(rows: list[RawVacancy]) -> None:
+            for row in rows:
                 key = row.external_id or row.title
                 if key in seen:
                     continue
                 seen[key] = row
                 order.append(key)
+
+        # The categories index page already server-renders the full job table (the
+        # same <tr onClick="...-/Jobs/View/{id}"> rows parsed below). Read it directly:
+        # on some tenants (e.g. randwater.erecruit.co) the per-category pages return no
+        # rows, so the index page is the only reliable source of the open roles. Without
+        # this, those tenants captured nothing while a stale count lingered.
+        take(_parse_rows(index.text, base))
+
+        # Then walk each non-empty category too, for tenants whose index page paginates
+        # or omits rows. De-duplicated against the index rows above.
+        for guid in _parse_categories(index.text):
+            resp = request_with_backoff(client, f"{base}/candidateapp/Jobs/Categories/c/{guid}")
+            resp.raise_for_status()
+            take(_parse_rows(resp.text, base))
+
         return [seen[k] for k in order]
