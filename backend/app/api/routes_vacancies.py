@@ -189,10 +189,20 @@ def opportunities_snapshot(request: Request, response: Response, db: Session = D
         .all()
     )
     posts = []
+    seen: set[tuple[str, str]] = set()
     for vacancy, company in rows:
         url = _apply_link(vacancy)
         if not url:
             continue
+        # Collapse exact duplicates: the same role (title + apply link) attributed to
+        # several company records — e.g. Transnet and its operating divisions (Freight
+        # Rail, Pipelines, Port Terminals, …) all point at the same careers portal and
+        # list the identical jobs. Rows are ordered by company name, so the first kept is
+        # the parent/shortest name (plain "Transnet").
+        dedup_key = ((vacancy.title or "").strip().lower(), url)
+        if dedup_key in seen:
+            continue
+        seen.add(dedup_key)
         posts.append({
             "employer": company.company_name,
             "title": vacancy.title,

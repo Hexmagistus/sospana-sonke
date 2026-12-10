@@ -505,7 +505,6 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
           <a href="/employers">Employers</a>
           <a href="/opportunities-today">Vacancies</a>
           <a href="/holidays">Holidays</a>
-          <a href="/agent">Career Agent</a>
         </nav>
 
         <input
@@ -572,7 +571,6 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
             <a href="/employers">Employers</a>
             <a href="/opportunities-today">Vacancies</a>
             <a href="/government">Government</a>
-            <a href="/agent">Career Agent</a>
           </nav>
           <div className="ss-list-head">Countries ({filteredList.length})</div>
           <ul className="ss-country-list">
