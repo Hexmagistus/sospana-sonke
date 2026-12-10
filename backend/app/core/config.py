@@ -65,6 +65,13 @@ class Settings(BaseSettings):
     # disable the endpoint entirely.
     CRON_SECRET: str | None = None
 
+    # WhatsApp Cloud API bot (Meta). All optional: unset means the bot verifies
+    # and parses but skips sending. See app/api/routes_whatsapp.py.
+    WHATSAPP_VERIFY_TOKEN: str | None = None
+    WHATSAPP_TOKEN: str | None = None
+    WHATSAPP_PHONE_NUMBER_ID: str | None = None
+    WHATSAPP_GRAPH_VERSION: str = "v21.0"
+
     # JavaScript-rendered careers pages (Phase 2). Uses headless Chromium — heavier,
     # so OFF by default (enable on infrastructure with enough memory).
     JS_RENDER_ENABLED: bool = False

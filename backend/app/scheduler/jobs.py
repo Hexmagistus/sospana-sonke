@@ -329,6 +329,10 @@ def run_daily_agent(db: Session, job_run_id: str | None = None) -> dict:
         summary["admin_login_digests"] = send_admin_login_digest(db)["sent"]
     except Exception:
         logger.warning("Admin sign-in digest step failed", exc_info=True)
+    try:
+        summary["whatsapp_digest"] = send_whatsapp_digest(db)
+    except Exception:
+        logger.warning("WhatsApp digest step failed", exc_info=True)
     return summary
 
 
@@ -336,6 +340,40 @@ def send_admin_login_digest(db: Session) -> dict:
     """Email the optional digest of client sign-ins to admins who turned it on."""
     from app.services.admin_login_alerts import send_login_digest
     return send_login_digest(db, respect_interval=True)
+
+
+def send_whatsapp_digest(db: Session) -> dict:
+    """Message every active WhatsApp subscriber a short list of fresh opportunities.
+
+    Rides on the once-a-day run_daily_agent job. Reuses the bot's own search/format
+    helpers so the digest matches what the website and the bot already show. A no-op
+    (no error) when nobody is subscribed or nothing is open."""
+    from app.api.routes_whatsapp import _search, _format, send_text
+    from app.models.whatsapp_subscriber import WhatsAppSubscriber
+
+    subscribers = (
+        db.query(WhatsAppSubscriber)
+        .filter(WhatsAppSubscriber.active.is_(True))
+        .all()
+    )
+    if not subscribers:
+        return {"sent": 0, "subscribers": 0}
+    rows = _search(db, None, limit=6)
+    if not rows:
+        return {"sent": 0, "subscribers": len(subscribers), "reason": "no open roles"}
+    body = _format(
+        rows,
+        title="\u2600\ufe0f Good morning! Fresh opportunities",
+        empty="",
+    )
+    sent = 0
+    for sub in subscribers:
+        try:
+            send_text(sub.phone, body)
+            sent += 1
+        except Exception:
+            logger.warning("WhatsApp digest send failed for a subscriber", exc_info=True)
+    return {"sent": sent, "subscribers": len(subscribers)}
 
 
 def test_all_urls(db: Session, limit: int = 200, job_run_id: str | None = None,
