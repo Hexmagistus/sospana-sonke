@@ -570,7 +570,6 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
           <nav className="ss-nav">
             <a href="/employers">Employers</a>
             <a href="/opportunities-today">Vacancies</a>
-            <a href="/government">Government</a>
           </nav>
           <div className="ss-list-head">Countries ({filteredList.length})</div>
           <ul className="ss-country-list">

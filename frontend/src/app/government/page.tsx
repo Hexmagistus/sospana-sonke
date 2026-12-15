@@ -1,12 +1,6 @@
-import type { Metadata } from "next";
-import ExploreClient from "@/components/explore/ExploreClient";
-import { groupByName } from "@/lib/explorer/categoryGroups";
+import { redirect } from "next/navigation";
 
-// Same map/directory experience as the homepage, pre-filtered to this group.
-const group = groupByName("government");
-
-export const metadata: Metadata = { title: group.title, description: group.blurb, alternates: { canonical: group.path } };
-
+// The Government group page has been removed from the site; send any old links home.
 export default function Page() {
-  return <ExploreClient group="government" />;
+  redirect("/");
 }
