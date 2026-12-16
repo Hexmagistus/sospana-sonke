@@ -51,14 +51,6 @@
   },
   {
    "employer": "Adcock Ingram",
-   "title": "Coordinator: Commercial Operations, Marketing & Events (Olympus)",
-   "location": "Aeroton",
-   "closingDate": null,
-   "url": "https://adcockjobs.mcidirecthire.com/Vacancy/ViewDetails?parameters=q4%2f37VDQTFWXnK7wNIeCPVUKtbfbq9GNkXoTO7eK1VKYNt5wGBJskQKPV4gy6t8crOG%2bwRio%2fSbFbrEqw9aSR1dP6kjOc91jSNvgKzfJel15O60oEHBUvq0bLolv%2fTkVijUw9rlTwQWyn93XuS%2fXhklp7TIYYkczzZWrp9yENI2Cd0DPfBqV17LNZit%2fJ32evqlsOizte3yWBbsCPrKFRQ%3d%3d",
-   "category": "Private companies"
-  },
-  {
-   "employer": "Adcock Ingram",
    "title": "ESS Storeperson",
    "location": "Aeroton",
    "closingDate": null,
@@ -103,14 +95,6 @@
    "location": "Kwazulu Natal",
    "closingDate": null,
    "url": "https://adcockjobs.mcidirecthire.com/Vacancy/ViewDetails?parameters=q4%2f37VDQTFWXnK7wNIeCPVUKtbfbq9GNkXoTO7eK1VKYNt5wGBJskQKPV4gy6t8crOG%2bwRio%2fSbFbrEqw9aSR9HpfgcDZhAtKOEmwdJu%2bjhaBjLs%2fC1zhLJOHCgkb3A4ZoYlov5aurXsZa64KZ0jRJUjAHUnzMX6fU9p4ZX%2fqmPY%2bQaaRgRLaGdf2%2fHAih2hQuc0RM368u2KCxPEZ5K%2b8Q%3d%3d",
-   "category": "Private companies"
-  },
-  {
-   "employer": "Adcock Ingram",
-   "title": "Validation Co-ordinator",
-   "location": "Aeroton",
-   "closingDate": null,
-   "url": "https://adcockjobs.mcidirecthire.com/Vacancy/ViewDetails?parameters=q4%2f37VDQTFWXnK7wNIeCPVUKtbfbq9GNkXoTO7eK1VKYNt5wGBJskQKPV4gy6t8crOG%2bwRio%2fSbFbrEqw9aSRx9fCAA%2bxEdmg3ruCQ5NjsZDnglNRjRuSZyOjqxb1KbiWHAzD9H664kYOYZs1teD69vxEJN1wknRv%2fBvosWxOxZBCrePCTkzp4SH56biYpFjUBHw8I1AkmLNvF%2f4GxY0iw%3d%3d",
    "category": "Private companies"
   },
   {
@@ -171,7 +155,15 @@
   },
   {
    "employer": "African Rainbow Minerals",
-   "title": "Contracts Data Clerk",
+   "title": "Clerk relieving",
+   "location": null,
+   "closingDate": null,
+   "url": "https://www.arm.co.za/pdf/careers/northern-cape/khumani-mine/clerk-relieving.pdf",
+   "category": "JSE-listed companies"
+  },
+  {
+   "employer": "African Rainbow Minerals",
+   "title": "Contracts data clerk",
    "location": null,
    "closingDate": null,
    "url": "https://www.arm.co.za/pdf/careers/mpumalanga/nkomati/contracts-data-clerk.pdf",
@@ -179,10 +171,18 @@
   },
   {
    "employer": "African Rainbow Minerals",
-   "title": "Electrician Underground",
+   "title": "Electrician underground",
    "location": null,
    "closingDate": null,
    "url": "https://www.arm.co.za/pdf/careers/mpumalanga/nkomati/electrician-underground.pdf",
+   "category": "JSE-listed companies"
+  },
+  {
+   "employer": "African Rainbow Minerals",
+   "title": "Engineering helper",
+   "location": null,
+   "closingDate": null,
+   "url": "https://www.arm.co.za/pdf/careers/mpumalanga/nkomati/egineering-helper-a3.pdf",
    "category": "JSE-listed companies"
   },
   {
@@ -195,6 +195,14 @@
   },
   {
    "employer": "African Rainbow Minerals",
+   "title": "Fixed term fitter",
+   "location": null,
+   "closingDate": null,
+   "url": "https://www.arm.co.za/pdf/careers/northern-cape/black-rock-mine/fixed-term-fitter.pdf",
+   "category": "JSE-listed companies"
+  },
+  {
+   "employer": "African Rainbow Minerals",
    "title": "Graduate development programme",
    "location": null,
    "closingDate": null,
@@ -203,7 +211,7 @@
   },
   {
    "employer": "African Rainbow Minerals",
-   "title": "Internship Programme",
+   "title": "Internship programme",
    "location": null,
    "closingDate": null,
    "url": "https://www.arm.co.za/pdf/careers/northern-cape/black-rock-mine/internship-programme.pdf",
@@ -211,7 +219,7 @@
   },
   {
    "employer": "African Rainbow Minerals",
-   "title": "Operator: Process",
+   "title": "Operator: process",
    "location": null,
    "closingDate": null,
    "url": "https://www.arm.co.za/pdf/careers/mpumalanga/nkomati/operator-process.pdf",
@@ -219,7 +227,15 @@
   },
   {
    "employer": "African Rainbow Minerals",
-   "title": "Team leader: Reagents",
+   "title": "Specialist human resources",
+   "location": null,
+   "closingDate": null,
+   "url": "https://www.arm.co.za/pdf/careers/mpumalanga/nkomati/specialist-human-resources.pdf",
+   "category": "JSE-listed companies"
+  },
+  {
+   "employer": "African Rainbow Minerals",
+   "title": "Team leader: reagents",
    "location": null,
    "closingDate": null,
    "url": "https://www.arm.co.za/pdf/careers/mpumalanga/nkomati/team-leader-reagents.pdf",
@@ -723,6 +739,14 @@
   },
   {
    "employer": "Biovac",
+   "title": "Facilities and Office Services Manager Facilities · Cape Town",
+   "location": null,
+   "closingDate": null,
+   "url": "https://biovac.teamtailor.com/jobs/8234300-facilities-and-office-services-manager",
+   "category": "Private companies"
+  },
+  {
+   "employer": "Biovac",
    "title": "Formulation & Filling Manager - Talent Pooling Production · Cape Town",
    "location": null,
    "closingDate": null,
@@ -731,15 +755,23 @@
   },
   {
    "employer": "Biovac",
-   "title": "Metrology Analyst - Talent Pipeline Quality Control - Laboratory Support · Cape Town · On-site",
+   "title": "IT Business Applications Manager Information Technology · Cape Town · Hybrid",
    "location": null,
    "closingDate": null,
-   "url": "https://biovac.teamtailor.com/jobs/8438446-metrology-analyst-talent-pipeline",
+   "url": "https://biovac.teamtailor.com/jobs/8888254-it-business-applications-manager",
    "category": "Private companies"
   },
   {
    "employer": "Biovac",
-   "title": "Metrology Analyst - Talent Pipeline Quality Control - Laboratory Support · Cape Town · Onsite",
+   "title": "IT Innovation and Digital Transformation Manager Information Technology · Cape Town · Hybrid",
+   "location": null,
+   "closingDate": null,
+   "url": "https://biovac.teamtailor.com/jobs/8888016-it-innovation-and-digital-transformation-manager",
+   "category": "Private companies"
+  },
+  {
+   "employer": "Biovac",
+   "title": "Metrology Analyst - Talent Pipeline Quality Control - Laboratory Support · Cape Town · On-site",
    "location": null,
    "closingDate": null,
    "url": "https://biovac.teamtailor.com/jobs/8438446-metrology-analyst-talent-pipeline",
@@ -759,14 +791,6 @@
    "location": null,
    "closingDate": null,
    "url": "https://biovac.teamtailor.com/jobs/8541505-scientist-amd-talent-pooling",
-   "category": "Private companies"
-  },
-  {
-   "employer": "Biovac",
-   "title": "Validation Technician (12-month FTC) - Talent Pool Quality Assurance Validation · Cape Town · Onsite",
-   "location": null,
-   "closingDate": null,
-   "url": "https://biovac.teamtailor.com/jobs/8703358-validation-technician-12-month-ftc-talent-pool",
    "category": "Private companies"
   },
   {
@@ -847,6 +871,14 @@
    "location": "Cape Town, Western Cape",
    "closingDate": null,
    "url": "https://capeunionmart.simplify.hr/Vacancy/210732",
+   "category": "Private companies"
+  },
+  {
+   "employer": "Cape Union Mart",
+   "title": "Permanent Part-Time Sales Assistant - Cape Union Mart - Irene Village",
+   "location": "Centurion, Gauteng",
+   "closingDate": "2026-12-18",
+   "url": "https://capeunionmart.simplify.hr/Vacancy/215864",
    "category": "Private companies"
   },
   {
@@ -1055,14 +1087,6 @@
    "location": "Accra, Greater Accra Region, gh",
    "closingDate": null,
    "url": "https://jobs.smartrecruiters.com/Deloitte6/744000156525125",
-   "category": "Private companies"
-  },
-  {
-   "employer": "Deloitte South Africa",
-   "title": "Analyst-Controls and Internal Audit",
-   "location": "Accra, Greater Accra Region, gh",
-   "closingDate": null,
-   "url": "https://jobs.smartrecruiters.com/Deloitte6/744000164780679",
    "category": "Private companies"
   },
   {
@@ -1427,14 +1451,6 @@
   },
   {
    "employer": "Discovery",
-   "title": "Actuarial Analyst",
-   "location": "Sandton - 1 Discovery Place, GP, ZA, 2196",
-   "closingDate": null,
-   "url": "https://careers.discovery.co.za/job/Sandton-1-Discovery-Place-Actuarial-Analyst-GP-2196/1461487733/",
-   "category": "JSE-listed companies"
-  },
-  {
-   "employer": "Discovery",
    "title": "Administrator",
    "location": "Sandton - 1 Discovery Place, GP, ZA, 2196",
    "closingDate": null,
@@ -1479,14 +1495,6 @@
    "location": "Sandton - 1 Discovery Place, GP, ZA, 2196",
    "closingDate": null,
    "url": "https://careers.discovery.co.za/job/Sandton-1-Discovery-Place-Coordination-Manager-GP-2196/1459324033/",
-   "category": "JSE-listed companies"
-  },
-  {
-   "employer": "Discovery",
-   "title": "DC - Conservation Consultant - 1DP Sandton",
-   "location": "Sandton - 1 Discovery Place, GP, ZA, 2196",
-   "closingDate": null,
-   "url": "https://careers.discovery.co.za/job/Sandton-1-Discovery-Place-DC-Conservation-Consultant-1DP-Sandton-GP-2196/1457571333/",
    "category": "JSE-listed companies"
   },
   {
@@ -1539,14 +1547,6 @@
   },
   {
    "employer": "Discovery",
-   "title": "Devices & Wearables Specialist",
-   "location": "Sandton - 1 Discovery Place, Gauteng, ZA",
-   "closingDate": null,
-   "url": "https://careers.discovery.co.za/job/Sandton-1-Discovery-Place-Devices-&-Wearables-Specialist-Gaut/1449922233/",
-   "category": "JSE-listed companies"
-  },
-  {
-   "employer": "Discovery",
    "title": "Discovery Connect - Bank DC Sales Consultant - Sandton - TalentPool",
    "location": "Sandton - 1 Discovery Place, GP, ZA, 2196",
    "closingDate": null,
@@ -1591,22 +1591,6 @@
    "location": "Sandton - 1 Discovery Place, GP, ZA, 2196",
    "closingDate": null,
    "url": "https://careers.discovery.co.za/job/Sandton-1-Discovery-Place-Environmental-Operations-Manager-GP-2196/1401205933/",
-   "category": "JSE-listed companies"
-  },
-  {
-   "employer": "Discovery",
-   "title": "Escalations Administrator",
-   "location": "Sandton - 1 Discovery Place, GP, ZA, 2196",
-   "closingDate": null,
-   "url": "https://careers.discovery.co.za/job/Sandton-1-Discovery-Place-Escalations-Administrator-GP-2196/1465151633/",
-   "category": "JSE-listed companies"
-  },
-  {
-   "employer": "Discovery",
-   "title": "Escalations Consultant",
-   "location": "Sandton - 1 Discovery Place, GP, ZA, 2196",
-   "closingDate": null,
-   "url": "https://careers.discovery.co.za/job/Sandton-1-Discovery-Place-Escalations-Consultant-GP-2196/1464974533/",
    "category": "JSE-listed companies"
   },
   {
@@ -1683,14 +1667,6 @@
   },
   {
    "employer": "Discovery",
-   "title": "Operations Specialist",
-   "location": "Sandton - 1 Discovery Place, GP, ZA, 2196",
-   "closingDate": null,
-   "url": "https://careers.discovery.co.za/job/Sandton-1-Discovery-Place-Operations-Specialist-GP-2196/1453753233/",
-   "category": "JSE-listed companies"
-  },
-  {
-   "employer": "Discovery",
    "title": "Platform Services Engineer",
    "location": "GP, ZA, 2196",
    "closingDate": null,
@@ -1735,14 +1711,6 @@
    "location": "EC, ZA, 6001",
    "closingDate": null,
    "url": "https://careers.discovery.co.za/job/Matlala-Sales-Consultant-EC-6001/1425326233/",
-   "category": "JSE-listed companies"
-  },
-  {
-   "employer": "Discovery",
-   "title": "Senior Digital SEO & CRO Specialist",
-   "location": "Sandton - 1 Discovery Place, GP, ZA, 2196",
-   "closingDate": null,
-   "url": "https://careers.discovery.co.za/job/Sandton-1-Discovery-Place-Senior-Digital-SEO-&-CRO-Specialist-GP-2196/1463776533/",
    "category": "JSE-listed companies"
   },
   {
@@ -2005,16 +1973,16 @@
    "employer": "Durban University of Technology (DUT)",
    "title": "Professor/ Associate Professor",
    "location": "Durban, KwaZulu-Natal",
-   "closingDate": "2026-12-16",
-   "url": "https://dut.simplify.hr/Vacancy/211019",
+   "closingDate": "2026-12-22",
+   "url": "https://dut.simplify.hr/Vacancy/211025",
    "category": "Universities"
   },
   {
    "employer": "Durban University of Technology (DUT)",
    "title": "Professor/ Associate Professor",
    "location": "Durban, KwaZulu-Natal",
-   "closingDate": "2026-12-22",
-   "url": "https://dut.simplify.hr/Vacancy/211025",
+   "closingDate": "2026-12-16",
+   "url": "https://dut.simplify.hr/Vacancy/211019",
    "category": "Universities"
   },
   {
@@ -2436,9 +2404,9 @@
   {
    "employer": "Eskom",
    "title": "Youth Employment Service (YES)",
-   "location": "Jan Kempdorp",
-   "closingDate": "2026-12-17",
-   "url": "https://eskomcareers.ci.hr/applicant/index.php?controller=Listings&method=view&listingid=60774266-eea8-4b5e-b15c-39fb94edfa3e",
+   "location": "Welkom Thabong",
+   "closingDate": "2026-12-22",
+   "url": "https://eskomcareers.ci.hr/applicant/index.php?controller=Listings&method=view&listingid=90253806-9e2c-4fb6-b5cd-b49e03632514",
    "category": "State-owned companies"
   },
   {
@@ -2460,22 +2428,6 @@
   {
    "employer": "Eskom",
    "title": "Youth Employment Service (YES)",
-   "location": "Welkom Thabong",
-   "closingDate": "2026-12-22",
-   "url": "https://eskomcareers.ci.hr/applicant/index.php?controller=Listings&method=view&listingid=90253806-9e2c-4fb6-b5cd-b49e03632514",
-   "category": "State-owned companies"
-  },
-  {
-   "employer": "Eskom",
-   "title": "Youth Employment Service (YES)",
-   "location": "Springbok",
-   "closingDate": "2026-12-17",
-   "url": "https://eskomcareers.ci.hr/applicant/index.php?controller=Listings&method=view&listingid=688527cf-1ea0-4655-a618-265a97f5356f",
-   "category": "State-owned companies"
-  },
-  {
-   "employer": "Eskom",
-   "title": "Youth Employment Service (YES)",
    "location": "Kimberley",
    "closingDate": "2026-12-17",
    "url": "https://eskomcareers.ci.hr/applicant/index.php?controller=Listings&method=view&listingid=96c0165d-a514-4d77-8708-172c6ed5b756",
@@ -2487,6 +2439,22 @@
    "location": "Kuruman",
    "closingDate": "2026-12-17",
    "url": "https://eskomcareers.ci.hr/applicant/index.php?controller=Listings&method=view&listingid=e9b57aa4-e139-44b9-9334-ccaef767984a",
+   "category": "State-owned companies"
+  },
+  {
+   "employer": "Eskom",
+   "title": "Youth Employment Service (YES)",
+   "location": "Jan Kempdorp",
+   "closingDate": "2026-12-17",
+   "url": "https://eskomcareers.ci.hr/applicant/index.php?controller=Listings&method=view&listingid=60774266-eea8-4b5e-b15c-39fb94edfa3e",
+   "category": "State-owned companies"
+  },
+  {
+   "employer": "Eskom",
+   "title": "Youth Employment Service (YES)",
+   "location": "Springbok",
+   "closingDate": "2026-12-17",
+   "url": "https://eskomcareers.ci.hr/applicant/index.php?controller=Listings&method=view&listingid=688527cf-1ea0-4655-a618-265a97f5356f",
    "category": "State-owned companies"
   },
   {
@@ -2526,6 +2494,14 @@
    "title": "Customer Service Agent - JHB",
    "location": "Remote",
    "closingDate": "2026-12-18",
+   "url": "https://frogfootcom.simplify.hr/Vacancy/214217",
+   "category": "Private companies"
+  },
+  {
+   "employer": "Frogfoot",
+   "title": "Customer Service Agent - JHB",
+   "location": "Remote",
+   "closingDate": "2026-12-18",
    "url": "https://frogfootcom.simplify.hr/Vacancy/214218",
    "category": "Private companies"
   },
@@ -2535,14 +2511,6 @@
    "location": "Remote",
    "closingDate": "2026-12-18",
    "url": "https://frogfootcom.simplify.hr/Vacancy/214216",
-   "category": "Private companies"
-  },
-  {
-   "employer": "Frogfoot",
-   "title": "Customer Service Agent - JHB",
-   "location": "Remote",
-   "closingDate": "2026-12-18",
-   "url": "https://frogfootcom.simplify.hr/Vacancy/214217",
    "category": "Private companies"
   },
   {
@@ -2668,17 +2636,17 @@
   {
    "employer": "Herotel",
    "title": "Office Co-ordinator",
-   "location": "Naboomspruit, ZA",
+   "location": "Tonga, ZA",
    "closingDate": null,
-   "url": "https://herotel-5f74feffb7e1.breezy.hr/p/24072403517b-office-co-ordinator",
+   "url": "https://herotel-5f74feffb7e1.breezy.hr/p/3d3e8d921294-office-co-ordinator",
    "category": "Private companies"
   },
   {
    "employer": "Herotel",
    "title": "Office Co-ordinator",
-   "location": "Tonga, ZA",
+   "location": "Naboomspruit, ZA",
    "closingDate": null,
-   "url": "https://herotel-5f74feffb7e1.breezy.hr/p/3d3e8d921294-office-co-ordinator",
+   "url": "https://herotel-5f74feffb7e1.breezy.hr/p/24072403517b-office-co-ordinator",
    "category": "Private companies"
   },
   {
@@ -2835,6 +2803,14 @@
   },
   {
    "employer": "IIE Rosebank International",
+   "title": "ICT SUPPORT",
+   "location": "Johannesburg, Gauteng",
+   "closingDate": "2026-12-17",
+   "url": "https://rbi.simplify.hr/Vacancy/215832",
+   "category": "Colleges"
+  },
+  {
+   "employer": "IIE Rosebank International",
    "title": "LECTURER (PSYCHOLOGY)",
    "location": "Pretoria, Gauteng",
    "closingDate": null,
@@ -2860,25 +2836,9 @@
   {
    "employer": "IIE Rosebank International",
    "title": "LECTURER - COMPUTER NETWORKS",
-   "location": "Nelson Mandela Bay Rural, Eastern Cape",
-   "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215260",
-   "category": "Colleges"
-  },
-  {
-   "employer": "IIE Rosebank International",
-   "title": "LECTURER - COMPUTER NETWORKS",
    "location": "Pretoria, Gauteng",
    "closingDate": "2026-12-23",
    "url": "https://rbi.simplify.hr/Vacancy/215266",
-   "category": "Colleges"
-  },
-  {
-   "employer": "IIE Rosebank International",
-   "title": "LECTURER - COMPUTER NETWORKS",
-   "location": "Bloemfontein, Free State",
-   "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215265",
    "category": "Colleges"
   },
   {
@@ -2892,9 +2852,17 @@
   {
    "employer": "IIE Rosebank International",
    "title": "LECTURER - COMPUTER NETWORKS",
-   "location": "Johannesburg, Gauteng",
+   "location": "Bloemfontein, Free State",
    "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215262",
+   "url": "https://rbi.simplify.hr/Vacancy/215265",
+   "category": "Colleges"
+  },
+  {
+   "employer": "IIE Rosebank International",
+   "title": "LECTURER - COMPUTER NETWORKS",
+   "location": "Polokwane, Limpopo",
+   "closingDate": "2026-12-23",
+   "url": "https://rbi.simplify.hr/Vacancy/215263",
    "category": "Colleges"
   },
   {
@@ -2908,9 +2876,17 @@
   {
    "employer": "IIE Rosebank International",
    "title": "LECTURER - COMPUTER NETWORKS",
-   "location": "Polokwane, Limpopo",
+   "location": "Johannesburg, Gauteng",
    "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215263",
+   "url": "https://rbi.simplify.hr/Vacancy/215262",
+   "category": "Colleges"
+  },
+  {
+   "employer": "IIE Rosebank International",
+   "title": "LECTURER - COMPUTER NETWORKS",
+   "location": "Nelson Mandela Bay Rural, Eastern Cape",
+   "closingDate": "2026-12-23",
+   "url": "https://rbi.simplify.hr/Vacancy/215260",
    "category": "Colleges"
   },
   {
@@ -2924,33 +2900,9 @@
   {
    "employer": "IIE Rosebank International",
    "title": "LECTURER - COMPUTER NETWORKS (PART TIME)",
-   "location": "Bloemfontein, Free State",
+   "location": "Durban, KwaZulu-Natal",
    "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215272",
-   "category": "Colleges"
-  },
-  {
-   "employer": "IIE Rosebank International",
-   "title": "LECTURER - COMPUTER NETWORKS (PART TIME)",
-   "location": "Pretoria, Gauteng",
-   "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215273",
-   "category": "Colleges"
-  },
-  {
-   "employer": "IIE Rosebank International",
-   "title": "LECTURER - COMPUTER NETWORKS (PART TIME)",
-   "location": "Mbombela (Nelspruit), Mpumalanga",
-   "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215271",
-   "category": "Colleges"
-  },
-  {
-   "employer": "IIE Rosebank International",
-   "title": "LECTURER - COMPUTER NETWORKS (PART TIME)",
-   "location": "Polokwane, Limpopo",
-   "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215270",
+   "url": "https://rbi.simplify.hr/Vacancy/215268",
    "category": "Colleges"
   },
   {
@@ -2964,33 +2916,33 @@
   {
    "employer": "IIE Rosebank International",
    "title": "LECTURER - COMPUTER NETWORKS (PART TIME)",
-   "location": "Durban, KwaZulu-Natal",
-   "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215268",
-   "category": "Colleges"
-  },
-  {
-   "employer": "IIE Rosebank International",
-   "title": "LECTURER - COMPUTER SCIENCE",
-   "location": "Johannesburg, Gauteng",
-   "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215242",
-   "category": "Colleges"
-  },
-  {
-   "employer": "IIE Rosebank International",
-   "title": "LECTURER - COMPUTER SCIENCE",
-   "location": "Polokwane, Limpopo",
-   "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215243",
-   "category": "Colleges"
-  },
-  {
-   "employer": "IIE Rosebank International",
-   "title": "LECTURER - COMPUTER SCIENCE",
    "location": "Pretoria, Gauteng",
    "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215246",
+   "url": "https://rbi.simplify.hr/Vacancy/215273",
+   "category": "Colleges"
+  },
+  {
+   "employer": "IIE Rosebank International",
+   "title": "LECTURER - COMPUTER NETWORKS (PART TIME)",
+   "location": "Bloemfontein, Free State",
+   "closingDate": "2026-12-23",
+   "url": "https://rbi.simplify.hr/Vacancy/215272",
+   "category": "Colleges"
+  },
+  {
+   "employer": "IIE Rosebank International",
+   "title": "LECTURER - COMPUTER NETWORKS (PART TIME)",
+   "location": "Polokwane, Limpopo",
+   "closingDate": "2026-12-23",
+   "url": "https://rbi.simplify.hr/Vacancy/215270",
+   "category": "Colleges"
+  },
+  {
+   "employer": "IIE Rosebank International",
+   "title": "LECTURER - COMPUTER NETWORKS (PART TIME)",
+   "location": "Mbombela (Nelspruit), Mpumalanga",
+   "closingDate": "2026-12-23",
+   "url": "https://rbi.simplify.hr/Vacancy/215271",
    "category": "Colleges"
   },
   {
@@ -3004,9 +2956,9 @@
   {
    "employer": "IIE Rosebank International",
    "title": "LECTURER - COMPUTER SCIENCE",
-   "location": "Mbombela (Nelspruit), Mpumalanga",
+   "location": "Pretoria, Gauteng",
    "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215244",
+   "url": "https://rbi.simplify.hr/Vacancy/215246",
    "category": "Colleges"
   },
   {
@@ -3027,10 +2979,34 @@
   },
   {
    "employer": "IIE Rosebank International",
-   "title": "LECTURER - COMPUTER SCIENCE (PART TIME)",
-   "location": "Nelson Mandela Bay Rural, Eastern Cape",
+   "title": "LECTURER - COMPUTER SCIENCE",
+   "location": "Polokwane, Limpopo",
    "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215249",
+   "url": "https://rbi.simplify.hr/Vacancy/215243",
+   "category": "Colleges"
+  },
+  {
+   "employer": "IIE Rosebank International",
+   "title": "LECTURER - COMPUTER SCIENCE",
+   "location": "Mbombela (Nelspruit), Mpumalanga",
+   "closingDate": "2026-12-23",
+   "url": "https://rbi.simplify.hr/Vacancy/215244",
+   "category": "Colleges"
+  },
+  {
+   "employer": "IIE Rosebank International",
+   "title": "LECTURER - COMPUTER SCIENCE",
+   "location": "Johannesburg, Gauteng",
+   "closingDate": "2026-12-23",
+   "url": "https://rbi.simplify.hr/Vacancy/215242",
+   "category": "Colleges"
+  },
+  {
+   "employer": "IIE Rosebank International",
+   "title": "LECTURER - COMPUTER SCIENCE (PART TIME)",
+   "location": "Bloemfontein, Free State",
+   "closingDate": "2026-12-23",
+   "url": "https://rbi.simplify.hr/Vacancy/215255",
    "category": "Colleges"
   },
   {
@@ -3060,6 +3036,14 @@
   {
    "employer": "IIE Rosebank International",
    "title": "LECTURER - COMPUTER SCIENCE (PART TIME)",
+   "location": "Nelson Mandela Bay Rural, Eastern Cape",
+   "closingDate": "2026-12-23",
+   "url": "https://rbi.simplify.hr/Vacancy/215249",
+   "category": "Colleges"
+  },
+  {
+   "employer": "IIE Rosebank International",
+   "title": "LECTURER - COMPUTER SCIENCE (PART TIME)",
    "location": "Johannesburg, Gauteng",
    "closingDate": "2026-12-23",
    "url": "https://rbi.simplify.hr/Vacancy/215251",
@@ -3071,14 +3055,6 @@
    "location": "Durban, KwaZulu-Natal",
    "closingDate": "2026-12-23",
    "url": "https://rbi.simplify.hr/Vacancy/215250",
-   "category": "Colleges"
-  },
-  {
-   "employer": "IIE Rosebank International",
-   "title": "LECTURER - COMPUTER SCIENCE (PART TIME)",
-   "location": "Bloemfontein, Free State",
-   "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215255",
    "category": "Colleges"
   },
   {
@@ -3148,17 +3124,17 @@
   {
    "employer": "IIE Rosebank International",
    "title": "LECTURER – HOSPITALITY MANAGEMENT",
-   "location": "Mbombela (Nelspruit), Mpumalanga",
+   "location": "Nelson Mandela Bay Rural, Eastern Cape",
    "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215236",
+   "url": "https://rbi.simplify.hr/Vacancy/215238",
    "category": "Colleges"
   },
   {
    "employer": "IIE Rosebank International",
    "title": "LECTURER – HOSPITALITY MANAGEMENT",
-   "location": "Nelson Mandela Bay Rural, Eastern Cape",
+   "location": "Mbombela (Nelspruit), Mpumalanga",
    "closingDate": "2026-12-23",
-   "url": "https://rbi.simplify.hr/Vacancy/215238",
+   "url": "https://rbi.simplify.hr/Vacancy/215236",
    "category": "Colleges"
   },
   {
@@ -3303,6 +3279,30 @@
    "location": "Cape Town, Western Cape",
    "closingDate": "2026-12-25",
    "url": "https://rbi.simplify.hr/Vacancy/214656",
+   "category": "Colleges"
+  },
+  {
+   "employer": "IIE Rosebank International",
+   "title": "PART TIME LECTURER IQTT",
+   "location": "Durban, KwaZulu-Natal",
+   "closingDate": "2026-12-29",
+   "url": "https://rbi.simplify.hr/Vacancy/215867",
+   "category": "Colleges"
+  },
+  {
+   "employer": "IIE Rosebank International",
+   "title": "PART TIME LECTURER SOCIAL SCIENCE _INTERMEDIATE PHASE",
+   "location": "Durban, KwaZulu-Natal",
+   "closingDate": "2026-12-29",
+   "url": "https://rbi.simplify.hr/Vacancy/215862",
+   "category": "Colleges"
+  },
+  {
+   "employer": "IIE Rosebank International",
+   "title": "PART TIME LECTURER _ISIZULU",
+   "location": "Durban, KwaZulu-Natal",
+   "closingDate": "2026-12-29",
+   "url": "https://rbi.simplify.hr/Vacancy/215860",
    "category": "Colleges"
   },
   {
@@ -3506,6 +3506,14 @@
    "category": "State-owned companies"
   },
   {
+   "employer": "Kgetlengrivier Local Municipality",
+   "title": "Internal / External Vacancy Advertisements – December 2026",
+   "location": null,
+   "closingDate": null,
+   "url": "https://kgetlengrivier.gov.za/blog/internal-external-vacancy-advertisements-december-2026/",
+   "category": "Private companies"
+  },
+  {
    "employer": "King Hintsa TVET College",
    "title": "Employee Wellness Clerk",
    "location": null,
@@ -3591,14 +3599,6 @@
    "location": "Cape Town or Remote, ZA",
    "closingDate": null,
    "url": "https://lulalend.breezy.hr/p/8adb68e2ebe6-svp-of-product",
-   "category": "Private companies"
-  },
-  {
-   "employer": "Lula",
-   "title": "Sales Operations Support Team Lead",
-   "location": "Cape Town, WC",
-   "closingDate": null,
-   "url": "https://lulalend.breezy.hr/p/e83b05913373-sales-operations-support-team-lead",
    "category": "Private companies"
   },
   {
@@ -3723,14 +3723,6 @@
   },
   {
    "employer": "Mangosuthu University of Technology (MUT)",
-   "title": "MUT Agriculture Lecturer Secures Nearly R2 Million in AgriSETA Bursaries to Curb Student Financial Exclusion",
-   "location": null,
-   "closingDate": null,
-   "url": "https://www.mut.ac.za/mut-agriculture-lecturer-secures-nearly-r2-million-in-agriseta-bursaries-to-curb-student-financial-exclusion/",
-   "category": "Private companies"
-  },
-  {
-   "employer": "Mangosuthu University of Technology (MUT)",
    "title": "MUT helps shape national student success framework for USAf–Services SETA Bursary Programme",
    "location": null,
    "closingDate": null,
@@ -3820,17 +3812,17 @@
   {
    "employer": "Mediclinic Southern Africa",
    "title": "Credit Controller",
-   "location": "Kimberley",
+   "location": "George",
    "closingDate": null,
-   "url": "https://careers.mediclinic.com/SouthernAfrica/job/Mediclinic-Gariep-Credit-Controller-Kimb-McDougal-A/1464101833/",
+   "url": "https://careers.mediclinic.com/SouthernAfrica/job/Mediclinic-George-Credit-Controller-Geor-York-And-G/1464915433/",
    "category": "Private companies"
   },
   {
    "employer": "Mediclinic Southern Africa",
    "title": "Credit Controller",
-   "location": "George",
+   "location": "Kimberley",
    "closingDate": null,
-   "url": "https://careers.mediclinic.com/SouthernAfrica/job/Mediclinic-George-Credit-Controller-Geor-York-And-G/1464915433/",
+   "url": "https://careers.mediclinic.com/SouthernAfrica/job/Mediclinic-Gariep-Credit-Controller-Kimb-McDougal-A/1464101833/",
    "category": "Private companies"
   },
   {
@@ -3876,17 +3868,17 @@
   {
    "employer": "Mediclinic Southern Africa",
    "title": "Enrolled Nurse - Surgical",
-   "location": "Vanderbijlpark, Emfuleni",
+   "location": "Kimberley",
    "closingDate": null,
-   "url": "https://careers.mediclinic.com/SouthernAfrica/job/Mediclinic-Emfuleni-Enrolled-Nurse-Surgical-Vand-Jan-van-Ri/1466247033/",
+   "url": "https://careers.mediclinic.com/SouthernAfrica/job/Mediclinic-Gariep-Enrolled-Nurse-Surgical-Kimb-McDougal-A/1465742233/",
    "category": "Private companies"
   },
   {
    "employer": "Mediclinic Southern Africa",
    "title": "Enrolled Nurse - Surgical",
-   "location": "Kimberley",
+   "location": "Vanderbijlpark, Emfuleni",
    "closingDate": null,
-   "url": "https://careers.mediclinic.com/SouthernAfrica/job/Mediclinic-Gariep-Enrolled-Nurse-Surgical-Kimb-McDougal-A/1465742233/",
+   "url": "https://careers.mediclinic.com/SouthernAfrica/job/Mediclinic-Emfuleni-Enrolled-Nurse-Surgical-Vand-Jan-van-Ri/1466247033/",
    "category": "Private companies"
   },
   {
@@ -3956,17 +3948,17 @@
   {
    "employer": "Mediclinic Southern Africa",
    "title": "Hospital Case Manager",
-   "location": "Mabopane, Pretoria",
+   "location": "Vanderbijlpark, Emfuleni",
    "closingDate": null,
-   "url": "https://careers.mediclinic.com/SouthernAfrica/job/Mediclinic-Legae-Hospital-Case-Manager-Mabo-Molefe-Mak/1464920833/",
+   "url": "https://careers.mediclinic.com/SouthernAfrica/job/Mediclinic-Emfuleni-Hospital-Case-Manager-Vand-Jan-van-Ri/1466185333/",
    "category": "Private companies"
   },
   {
    "employer": "Mediclinic Southern Africa",
    "title": "Hospital Case Manager",
-   "location": "Vanderbijlpark, Emfuleni",
+   "location": "Mabopane, Pretoria",
    "closingDate": null,
-   "url": "https://careers.mediclinic.com/SouthernAfrica/job/Mediclinic-Emfuleni-Hospital-Case-Manager-Vand-Jan-van-Ri/1466185333/",
+   "url": "https://careers.mediclinic.com/SouthernAfrica/job/Mediclinic-Legae-Hospital-Case-Manager-Mabo-Molefe-Mak/1464920833/",
    "category": "Private companies"
   },
   {
@@ -4076,17 +4068,17 @@
   {
    "employer": "Mediclinic Southern Africa",
    "title": "Professional Nurse - Obstetrics",
-   "location": "Centurion",
+   "location": "Morningside, Johannnesburg",
    "closingDate": null,
-   "url": "https://careers.mediclinic.com/SouthernAfrica/job/Mediclinic-Midstream-Professional-Nurse-Obstetrics-Cent-Midstream/1465100233/",
+   "url": "https://careers.mediclinic.com/SouthernAfrica/job/Mediclinic-Morningside-Professional-Nurse-Obstetrics-Morn-Rivonia-&/1464084833/",
    "category": "Private companies"
   },
   {
    "employer": "Mediclinic Southern Africa",
    "title": "Professional Nurse - Obstetrics",
-   "location": "Morningside, Johannnesburg",
+   "location": "Centurion",
    "closingDate": null,
-   "url": "https://careers.mediclinic.com/SouthernAfrica/job/Mediclinic-Morningside-Professional-Nurse-Obstetrics-Morn-Rivonia-&/1464084833/",
+   "url": "https://careers.mediclinic.com/SouthernAfrica/job/Mediclinic-Midstream-Professional-Nurse-Obstetrics-Cent-Midstream/1465100233/",
    "category": "Private companies"
   },
   {
@@ -4651,14 +4643,6 @@
   },
   {
    "employer": "Overstrand Local Municipality",
-   "title": "Hermanus Artisan Assistant Closes in 3 days View",
-   "location": null,
-   "closingDate": null,
-   "url": "https://jobs.overstrand.gov.za/jobviewonly/1597",
-   "category": "Municipalities"
-  },
-  {
-   "employer": "Overstrand Local Municipality",
    "title": "Hermanus Artisan Assistant Closes tomorrow View",
    "location": null,
    "closingDate": null,
@@ -4667,7 +4651,23 @@
   },
   {
    "employer": "Overstrand Local Municipality",
-   "title": "Hermanus Principal Technician Closes in 3 days View",
+   "title": "Hermanus Artisan Assistant Closing today View",
+   "location": null,
+   "closingDate": null,
+   "url": "https://jobs.overstrand.gov.za/jobviewonly/1597",
+   "category": "Municipalities"
+  },
+  {
+   "employer": "Overstrand Local Municipality",
+   "title": "Hermanus Divisional Manager: Financial Accounting Closes 2026-12-31 View",
+   "location": null,
+   "closingDate": null,
+   "url": "https://jobs.overstrand.gov.za/jobviewonly/1599",
+   "category": "Municipalities"
+  },
+  {
+   "employer": "Overstrand Local Municipality",
+   "title": "Hermanus Principal Technician Closes tomorrow View",
    "location": null,
    "closingDate": null,
    "url": "https://jobs.overstrand.gov.za/jobviewonly/1596",
@@ -4675,7 +4675,7 @@
   },
   {
    "employer": "Overstrand Local Municipality",
-   "title": "Hermanus Principal Technician Closes tomorrow View",
+   "title": "Hermanus Principal Technician Closing today View",
    "location": null,
    "closingDate": null,
    "url": "https://jobs.overstrand.gov.za/jobviewonly/1596",
@@ -4883,6 +4883,14 @@
   },
   {
    "employer": "Power Construction (Power Group)",
+   "title": "Bursary Opportunity",
+   "location": "Blackheath, Western Cape",
+   "closingDate": "2027-01-12",
+   "url": "https://powergrp.simplify.hr/Vacancy/215905",
+   "category": "Private companies"
+  },
+  {
+   "employer": "Power Construction (Power Group)",
    "title": "Construction Equipment and Facilities Controller",
    "location": "Blackheath, Western Cape",
    "closingDate": "2027-02-01",
@@ -4947,6 +4955,14 @@
   },
   {
    "employer": "Rhodes University",
+   "title": "(Readvertisement) Manager: Food Services",
+   "location": "Makhanda, Eastern Cape",
+   "closingDate": "2027-01-03",
+   "url": "https://ru.simplify.hr/Vacancy/215888",
+   "category": "Universities"
+  },
+  {
+   "employer": "Rhodes University",
    "title": "Director of Student Services and Development (Grade 19)",
    "location": "Makhanda, Eastern Cape",
    "closingDate": "2027-01-11",
@@ -4983,6 +4999,14 @@
    "location": "Makhanda, Eastern Cape",
    "closingDate": "2027-01-04",
    "url": "https://ru.simplify.hr/Vacancy/211841",
+   "category": "Universities"
+  },
+  {
+   "employer": "Rhodes University",
+   "title": "Senior Instrument Scientist in the Faculty of Pharmacy (Grade SL)",
+   "location": "Makhanda, Eastern Cape",
+   "closingDate": "2027-01-04",
+   "url": "https://ru.simplify.hr/Vacancy/215908",
    "category": "Universities"
   },
   {
@@ -5059,10 +5083,10 @@
   },
   {
    "employer": "Sakhisizwe Local Municipality",
-   "title": "We Are Hiring",
+   "title": "Chief Audit Executive",
    "location": null,
    "closingDate": null,
-   "url": "https://www.slm.gov.za/2026/12/01/we-are-hiring/",
+   "url": "https://www.slm.gov.za/2026/12/15/chief-audit-executive/",
    "category": "Private companies"
   },
   {
@@ -5079,6 +5103,14 @@
    "location": null,
    "closingDate": null,
    "url": "https://www.slm.gov.za/2026/12/14/we-are-hiring-student-in-training-khowa/",
+   "category": "Private companies"
+  },
+  {
+   "employer": "Sakhisizwe Local Municipality",
+   "title": "We Are Hiring a Finance Intern",
+   "location": null,
+   "closingDate": null,
+   "url": "https://www.slm.gov.za/2026/12/15/we-are-hiring-a-finance-intern/",
    "category": "Private companies"
   },
   {
@@ -5412,17 +5444,17 @@
   {
    "employer": "South African National Blood Service (SANBS)",
    "title": "Blood Bank Technologist",
-   "location": "Johannesburg",
+   "location": "Parktown",
    "closingDate": "2026-12-20",
-   "url": "https://sanbs.ci.hr/applicant/index.php?controller=Listings&method=view&listingid=925bc342-d8b6-4569-ace3-2481a7874338",
+   "url": "https://sanbs.ci.hr/applicant/index.php?controller=Listings&method=view&listingid=50b8e196-41fc-4a56-909f-c52bf5f96391",
    "category": "Private companies"
   },
   {
    "employer": "South African National Blood Service (SANBS)",
    "title": "Blood Bank Technologist",
-   "location": "Parktown",
+   "location": "Johannesburg",
    "closingDate": "2026-12-20",
-   "url": "https://sanbs.ci.hr/applicant/index.php?controller=Listings&method=view&listingid=50b8e196-41fc-4a56-909f-c52bf5f96391",
+   "url": "https://sanbs.ci.hr/applicant/index.php?controller=Listings&method=view&listingid=925bc342-d8b6-4569-ace3-2481a7874338",
    "category": "Private companies"
   },
   {
@@ -5439,6 +5471,14 @@
    "location": "Soweto",
    "closingDate": "2026-12-20",
    "url": "https://sanbs.ci.hr/applicant/index.php?controller=Listings&method=view&listingid=ba4f5725-fe64-4848-adaf-2cc659d87453",
+   "category": "Private companies"
+  },
+  {
+   "employer": "South African National Blood Service (SANBS)",
+   "title": "HPCSA Phlebotomist",
+   "location": "Pretoria",
+   "closingDate": "2026-12-21",
+   "url": "https://sanbs.ci.hr/applicant/index.php?controller=Listings&method=view&listingid=0f68704c-ca09-42bc-b3b3-4d09455849bd",
    "category": "Private companies"
   },
   {
@@ -5651,14 +5691,6 @@
   },
   {
    "employer": "Takealot Group",
-   "title": "Engineering Manager (Fulfilment Mobile)",
-   "location": "South Africa",
-   "closingDate": null,
-   "url": "https://job-boards.greenhouse.io/takealotcom/jobs/8433025",
-   "category": "Private companies"
-  },
-  {
-   "employer": "Takealot Group",
    "title": "Finance Analyst",
    "location": "Cape Town",
    "closingDate": null,
@@ -5859,14 +5891,6 @@
   },
   {
    "employer": "Takealot Group",
-   "title": "Senior Machine Learning Engineer",
-   "location": "South Africa",
-   "closingDate": null,
-   "url": "https://job-boards.greenhouse.io/takealotcom/jobs/8078851",
-   "category": "Private companies"
-  },
-  {
-   "employer": "Takealot Group",
    "title": "Software Engineer (Android)",
    "location": "South Africa",
    "closingDate": null,
@@ -5880,6 +5904,14 @@
    "closingDate": null,
    "url": "https://job-boards.greenhouse.io/takealotcom/jobs/6565059",
    "category": "Private companies"
+  },
+  {
+   "employer": "Telkom SA",
+   "title": "Ops Specialist: IT API Integration",
+   "location": null,
+   "closingDate": null,
+   "url": "https://jobs.telkom.co.za/job/Centurion-Ops-Specialist-IT-API-Integration-Gaut/1466186433/",
+   "category": "JSE-listed companies"
   },
   {
    "employer": "Telkom SA",
@@ -6059,34 +6091,10 @@
   },
   {
    "employer": "Tshwane University of Technology (TUT)",
-   "title": "26M70 Part Time Lecturers Management and Entrepereneurship 2027 rev",
-   "location": null,
-   "closingDate": null,
-   "url": "https://www.tut.ac.za/media/tshwane-interim/site-content/documents/vacancies/26M70-Part-Time-Lecturers-Management-and-Entrepereneurship-2027-rev.pdf",
-   "category": "Private companies"
-  },
-  {
-   "employer": "Tshwane University of Technology (TUT)",
    "title": "Advert - Lecturer - Biology - Primary Education (Giyani Campus) External",
    "location": null,
    "closingDate": null,
    "url": "https://www.tut.ac.za/media/tshwane-interim/site-content/documents/vacancies/Advert---Lecturer---Biology---Primary-Education-(Giyani-Campus)-External.pdf",
-   "category": "Private companies"
-  },
-  {
-   "employer": "Tshwane University of Technology (TUT)",
-   "title": "Advert - Lecturer x2 Accounting Giyani Campus",
-   "location": null,
-   "closingDate": null,
-   "url": "https://www.tut.ac.za/media/tshwane-interim/site-content/documents/vacancies/Advert---Lecturer-x2-Accounting-Giyani-Campus.pdf",
-   "category": "Private companies"
-  },
-  {
-   "employer": "Tshwane University of Technology (TUT)",
-   "title": "Advert - Lecturer x2 Building Sciences - External",
-   "location": null,
-   "closingDate": null,
-   "url": "https://www.tut.ac.za/media/tshwane-interim/site-content/documents/vacancies/Advert---Lecturer-x2-Building-Sciences---External.pdf",
    "category": "Private companies"
   },
   {
@@ -6099,26 +6107,10 @@
   },
   {
    "employer": "Tshwane University of Technology (TUT)",
-   "title": "Advert-Professional Nurse-Pretoria",
-   "location": null,
-   "closingDate": null,
-   "url": "https://www.tut.ac.za/media/tshwane-interim/site-content/documents/vacancies/Advert-Professional-Nurse-Pretoria.pdf",
-   "category": "Private companies"
-  },
-  {
-   "employer": "Tshwane University of Technology (TUT)",
    "title": "EWE Part Time Lecturer",
    "location": null,
    "closingDate": null,
    "url": "https://www.tut.ac.za/media/tshwane-interim/site-content/documents/vacancies/EWE-Part-Time-Lecturer.pdf",
-   "category": "Private companies"
-  },
-  {
-   "employer": "Tshwane University of Technology (TUT)",
-   "title": "Manager Research Ethics and Integrity - Pretoria Campus Internal and external.pd",
-   "location": null,
-   "closingDate": null,
-   "url": "https://www.tut.ac.za/media/tshwane-interim/site-content/documents/vacancies/Manager-Research-Ethics-and-Integrity---Pretoria-Campus-Internal-and-external.pdf",
    "category": "Private companies"
   },
   {
@@ -6139,26 +6131,10 @@
   },
   {
    "employer": "Tshwane University of Technology (TUT)",
-   "title": "Part time Lecturers School of Education",
-   "location": null,
-   "closingDate": null,
-   "url": "https://www.tut.ac.za/media/tshwane-interim/site-content/documents/vacancies/Part-time-Lecturers--School-of-Education.pdf",
-   "category": "Private companies"
-  },
-  {
-   "employer": "Tshwane University of Technology (TUT)",
    "title": "Part time lecturer MSBE",
    "location": null,
    "closingDate": null,
    "url": "https://www.tut.ac.za/media/tshwane-interim/site-content/documents/vacancies/Part-time-lecturer-MSBE.pdf",
-   "category": "Private companies"
-  },
-  {
-   "employer": "Tshwane University of Technology (TUT)",
-   "title": "Part-Time Lecturer Applied Languages",
-   "location": null,
-   "closingDate": null,
-   "url": "https://www.tut.ac.za/media/tshwane-interim/site-content/documents/vacancies/Part-Time-Lecturer-Applied-Languages.pdf",
    "category": "Private companies"
   },
   {
@@ -6251,10 +6227,26 @@
   },
   {
    "employer": "VKB Group (VKB Landbou)",
+   "title": "Code 10 Driver - GWK Retail, Luckhoff",
+   "location": null,
+   "closingDate": null,
+   "url": "https://www.myjobmag.co.za/job/code-10-driver-gwk-retail-luckhoff-vkb-group",
+   "category": "Private companies"
+  },
+  {
+   "employer": "VKB Group (VKB Landbou)",
    "title": "Executive Head: Financing - VKB Financial Services, Head Office, Reitz",
    "location": null,
    "closingDate": null,
    "url": "https://www.myjobmag.co.za/job/executive-head-financing-vkb-financial-services-head-office-reitz-vkb-group-1",
+   "category": "Private companies"
+  },
+  {
+   "employer": "VKB Group (VKB Landbou)",
+   "title": "Forklift Driver - VKB Milling, Modderrivier",
+   "location": null,
+   "closingDate": null,
+   "url": "https://www.myjobmag.co.za/job/forklift-driver-vkb-milling-modderrivier-vkb-group-2",
    "category": "Private companies"
   },
   {
@@ -6267,10 +6259,26 @@
   },
   {
    "employer": "VKB Group (VKB Landbou)",
+   "title": "IT Auditor - VKB Internal Audit, Head Office Reitz",
+   "location": null,
+   "closingDate": null,
+   "url": "https://www.myjobmag.co.za/job/it-auditor-vkb-internal-audit-head-office-reitz-vkb-group-3",
+   "category": "Private companies"
+  },
+  {
+   "employer": "VKB Group (VKB Landbou)",
    "title": "Machine Technician - Crown Bag, Harrismith",
    "location": null,
    "closingDate": null,
    "url": "https://www.myjobmag.co.za/job/machine-technician-crown-bag-harrismith-vkb-group-4",
+   "category": "Private companies"
+  },
+  {
+   "employer": "VKB Group (VKB Landbou)",
+   "title": "Receiving Clerk - GWK Retail, Magogong",
+   "location": null,
+   "closingDate": null,
+   "url": "https://www.myjobmag.co.za/job/receiving-clerk-gwk-retail-magogong-vkb-group-1",
    "category": "Private companies"
   },
   {
