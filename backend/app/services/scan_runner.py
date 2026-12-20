@@ -48,7 +48,7 @@ BACKOFF_CAP_HOURS = 24.0 * 7    # a persistently failing source is retried weekl
 _FAST_ATS_MARKERS = ("greenhouse.io", "lever.co", "smartrecruiters.com",
                      "recruitee.com", "workable.com", "myworkdayjobs.com",
                      "myworkdaysite.com", "oraclecloud.com", "breezy.hr",
-                     "pinpointhq.com", "ci.hr")
+                     "pinpointhq.com", "ci.hr", "erecruit.co")
 
 
 TRANSIENT_BACKOFF_CAP_HOURS = 72.0   # timeouts, 5xx, 403/429: still tried twice a week
@@ -222,18 +222,26 @@ def select_due(db: Session, limit: int, now: datetime | None = None) -> list[Due
             continue
         last = _aware(row[2]) if row is not None else None
         band = country_band(c.country)
+        # A supported board (Greenhouse, eRecruit, ci.hr, ...) that has never
+        # parsed successfully. Computed before the due-gate so a parser that was
+        # just added or fixed gets a prompt retry instead of waiting out an old
+        # empty / "needs a browser" back-off recorded before the fix existed.
+        unparsed_board = _is_fast_ats(c.careers_url) and (row is None or row[9] is None)
         if last is not None:
-            gap = due_after_hours(c.careers_url, row[3] or 0, row[4] or 0, row[5], row[6])
+            if unparsed_board and (row[3] or 0) == 0:
+                # Never parsed and no hard failures (404/DNS keep their back-off):
+                # treat as due now so the current parser gets a chance.
+                gap = FAST_RESCAN_HOURS
+            else:
+                gap = due_after_hours(c.careers_url, row[3] or 0, row[4] or 0, row[5], row[6])
             if now - last < timedelta(hours=gap):
                 continue
         item = DueItem(company_id=c.id, source_id=row[1] if row is not None else None,
                        last_scanned=last, band=band, url=c.careers_url or "",
                        claim_token=row[2] if row is not None else None,
                        slow=_is_slow(row))
-        # A supported board (Greenhouse, ci.hr, ...) that has never parsed
-        # successfully goes ahead of plain HTML pages: first inside its
-        # region when never scanned, otherwise with UNPARSED_BOARD_LEAD_HOURS.
-        unparsed_board = _is_fast_ats(c.careers_url) and (row is None or row[9] is None)
+        # Queue priority: a never-parsed supported board goes ahead of plain HTML,
+        # first inside its region when never scanned, else with UNPARSED_BOARD_LEAD_HOURS.
         if last is None:
             key = (0, band, 0 if unparsed_board else 1, _EPOCH, c.id)
         else:
