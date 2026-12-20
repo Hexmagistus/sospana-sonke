@@ -73,10 +73,12 @@ function CountryNode({ c, api, category, preEmployers }: { c: { name: string; co
   const [open, setOpen] = useState(false);
   const [emp, setEmp] = useState<Employer[] | null>(preEmployers ?? null);
   const [loading, setLoading] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [done, setDone] = useState<boolean>(!!preEmployers);
 
   const load = useCallback(async () => {
-    if (preEmployers) { setEmp(preEmployers); return; }
-    if (!api) { setEmp([]); return; }
+    if (preEmployers) { setEmp(preEmployers); setDone(true); return; }
+    if (!api) { setEmp([]); setDone(true); return; }
     setLoading(true);
     try {
       const params = new URLSearchParams({ country: c.name, limit: "60" });
@@ -85,14 +87,36 @@ function CountryNode({ c, api, category, preEmployers }: { c: { name: string; co
       const data = res.ok ? await res.json() : [];
       const rows: Employer[] = Array.isArray(data) ? data : data.companies || data.items || [];
       setEmp(rows);
+      setDone(rows.length < 60);
     } catch {
       setEmp([]);
+      setDone(true);
     } finally {
       setLoading(false);
     }
   }, [api, c.name, category, preEmployers]);
 
-  useEffect(() => { if (open) { setEmp(null); load(); } }, [category]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Load the next batch of employers and append them to the list, so "View all"
+  // keeps the same card layout instead of jumping to a differently-styled page.
+  const loadMore = useCallback(async () => {
+    if (!api || !emp || loadingMore || done) return;
+    setLoadingMore(true);
+    try {
+      const params = new URLSearchParams({ country: c.name, limit: "60", offset: String(emp.length) });
+      if (category) params.set("group", category);
+      const res = await fetch(`${api}/companies?${params.toString()}`, { headers: { Accept: "application/json" } });
+      const data = res.ok ? await res.json() : [];
+      const rows: Employer[] = Array.isArray(data) ? data : data.companies || data.items || [];
+      setEmp((prev) => [...(prev || []), ...rows]);
+      setDone(rows.length < 60);
+    } catch {
+      setDone(true);
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [api, c.name, category, emp, loadingMore, done]);
+
+  useEffect(() => { if (open) { setEmp(null); setDone(false); load(); } }, [category]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const openTotal = emp ? emp.reduce((s, e) => s + (e.open_vacancies || 0), 0) : 0;
 
@@ -117,10 +141,21 @@ function CountryNode({ c, api, category, preEmployers }: { c: { name: string; co
             {e.careers_url && <a className="ssm-emp-link" href={e.careers_url} target="_blank" rel="noreferrer">Careers →</a>}
           </div>
         ))}
-        {!loading && emp && emp.length > 0 && (
-          <a className="ssm-all" href={`/employers?country=${encodeURIComponent(c.name)}`}>
-            View all employers in {c.name}{openTotal > 0 ? ` — ${openTotal} open` : ""} →
-          </a>
+        {!loading && emp && emp.length > 0 && !done && (
+          <button
+            type="button"
+            className="ssm-all"
+            onClick={loadMore}
+            disabled={loadingMore}
+            style={{ background: "none", border: "none", padding: 0, font: "inherit", textAlign: "left", cursor: loadingMore ? "default" : "pointer", width: "100%" }}
+          >
+            {loadingMore
+              ? "Loading more…"
+              : `View all employers in ${c.name}${openTotal > 0 ? ` — ${openTotal} open so far` : ""} ↓`}
+          </button>
+        )}
+        {!loading && emp && emp.length > 0 && done && emp.length > 12 && (
+          <div className="ssm-muted">All {emp.length} employers shown{openTotal > 0 ? ` · ${openTotal} open` : ""}</div>
         )}
       </div>
     </details>
@@ -142,6 +177,8 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
   const [selectedProvince, setSelectedProvince] = useState<{ name: string; roles: ProvPost[] } | null>(null);
   const [employers, setEmployers] = useState<Employer[] | null>(null);
   const [loadingEmp, setLoadingEmp] = useState(false);
+  const [loadingMoreEmp, setLoadingMoreEmp] = useState(false);
+  const [empDone, setEmpDone] = useState(false);
   const [category, setCategory] = useState("");
   const [search, setSearch] = useState("");
   const [leftOpen, setLeftOpen] = useState(true);
@@ -236,10 +273,11 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
   // ---- fetch employers for a country ----
   const loadEmployers = useCallback(async (name: string, cat: string) => {
     // Group mode already holds every employer in memory — no round-trip.
-    if (group) { setEmployers((employersByCountry && employersByCountry[name]) || []); setLoadingEmp(false); return; }
-    if (!API) { setEmployers(null); return; }
+    if (group) { setEmployers((employersByCountry && employersByCountry[name]) || []); setEmpDone(true); setLoadingEmp(false); return; }
+    if (!API) { setEmployers(null); setEmpDone(true); return; }
     setLoadingEmp(true);
     setEmployers(null);
+    setEmpDone(false);
     try {
       const params = new URLSearchParams({ country: name, limit: "60" });
       if (cat) params.set("group", cat);
@@ -248,12 +286,34 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
       const data = await res.json();
       const rows: Employer[] = Array.isArray(data) ? data : data.companies || data.items || [];
       setEmployers(rows);
+      setEmpDone(rows.length < 60);
     } catch {
       setEmployers([]);
+      setEmpDone(true);
     } finally {
       setLoadingEmp(false);
     }
   }, [group, employersByCountry]);
+
+  // Append the next batch of employers to the desktop country panel inline,
+  // keeping the same card layout instead of linking out to /employers.
+  const loadMoreEmployers = useCallback(async () => {
+    if (!API || !selected || !employers || loadingMoreEmp || empDone) return;
+    setLoadingMoreEmp(true);
+    try {
+      const params = new URLSearchParams({ country: selected, limit: "60", offset: String(employers.length) });
+      if (category) params.set("group", category);
+      const res = await fetch(`${API}/companies?${params.toString()}`, { headers: { Accept: "application/json" } });
+      const data = res.ok ? await res.json() : [];
+      const rows: Employer[] = Array.isArray(data) ? data : data.companies || data.items || [];
+      setEmployers((prev) => [...(prev || []), ...rows]);
+      setEmpDone(rows.length < 60);
+    } catch {
+      setEmpDone(true);
+    } finally {
+      setLoadingMoreEmp(false);
+    }
+  }, [selected, employers, category, loadingMoreEmp, empDone]);
 
   // ---- province rendering ----
   const showProvinces = useCallback(async (name: string) => {
@@ -614,12 +674,12 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
             </div>
           </div>
           <div className="ss-cp-actions">
-            <a href={`/employers?country=${encodeURIComponent(selected)}`}>
-              View all employers
+            <span className="ss-muted">
+              Showing {employers ? employers.length : 0} of {selCount} employer{selCount === 1 ? "" : "s"}
               {employers && employers.reduce((s, e) => s + (e.open_vacancies || 0), 0) > 0
-                ? ` — ${employers.reduce((s, e) => s + (e.open_vacancies || 0), 0)} open`
-                : ""} →
-            </a>
+                ? ` — ${employers.reduce((s, e) => s + (e.open_vacancies || 0), 0)} open so far`
+                : ""}
+            </span>
           </div>
           <div className="ss-cp-list">
             {loadingEmp && <div className="ss-muted">Loading employers…</div>}
@@ -636,6 +696,14 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
                 {emp.careers_url && <a className="ss-emp-link" href={emp.careers_url} target="_blank" rel="noreferrer">Careers page →</a>}
               </div>
             ))}
+            {!loadingEmp && employers && employers.length > 0 && !empDone && (
+              <button type="button" className="ss-loadmore" onClick={loadMoreEmployers} disabled={loadingMoreEmp}>
+                {loadingMoreEmp ? "Loading more…" : "Load more employers ↓"}
+              </button>
+            )}
+            {!loadingEmp && employers && employers.length > 0 && empDone && employers.length > 60 && (
+              <div className="ss-muted">All {employers.length} employers shown</div>
+            )}
           </div>
         </section>
       )}
@@ -730,6 +798,9 @@ const CSS = `
 .ss-emp-name{font-size:.9rem;font-weight:600;color:#eafaf7}
 .ss-emp-meta{font-size:.75rem;color:#9ec9c2;margin-top:2px;text-transform:capitalize}
 .ss-emp-link{font-size:.78rem;color:#5eead4;text-decoration:none;display:inline-block;margin-top:6px}
+.ss-loadmore{margin-top:10px;width:100%;padding:10px;background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.35);border-radius:8px;color:#5eead4;font-size:.85rem;font-weight:600;cursor:pointer}
+.ss-loadmore:hover{background:rgba(94,234,212,.16)}
+.ss-loadmore:disabled{opacity:.6;cursor:default}
 .ss-muted{color:#9ec9c2;font-size:.85rem}
 .ss-muted a{color:#5eead4}
 .ss-bottom{position:absolute;left:16px;right:16px;bottom:14px;z-index:14;display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:rgba(7,26,34,.7);border:1px solid rgba(94,234,212,.14);border-radius:14px;padding:10px 18px;backdrop-filter:blur(12px);font-size:.82rem;color:#bfeee6}
