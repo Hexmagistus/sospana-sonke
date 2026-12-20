@@ -99,7 +99,7 @@ def list_companies(
     response: Response,
     db: Session = Depends(get_db),
     user: User | None = Depends(get_current_user_optional),
-    source_type: str | None = Query(default=None, max_length=20, description="Category, e.g. SOE, UNI, COLLEGE"),
+    source_type: str | None = Query(default=None, max_length=60, description="One or more comma-separated category codes, e.g. SOE or JSE,PRIVATE"),
     group: str | None = Query(default=None, max_length=20,
                               description="Explorer page group: universities, colleges, hospitals, ngos, government"),
     country: str | None = Query(default=None, max_length=80),
@@ -113,8 +113,14 @@ def list_companies(
     query = db.query(Company).options(*_LIST_DEFER).filter(Company.deleted_at.is_(None),
                                                            visible_country_clause(Company.country))
     if source_type:
-        # The code plus its aliases (category_groups.ALIASES), e.g. SOE also finds PARASTATAL.
-        query = query.filter(func.upper(Company.source_type).in_(stored_values_for(source_type)))
+        # One or more comma-separated codes; each expands to its aliases
+        # (category_groups.ALIASES), e.g. SOE also finds PARASTATAL. A comma
+        # list lets one chip cover several types, e.g. "JSE,PRIVATE".
+        stored: list[str] = []
+        for code in source_type.split(","):
+            stored.extend(stored_values_for(code))
+        if stored:
+            query = query.filter(func.upper(Company.source_type).in_(set(stored)))
     if group:
         group_types = types_for_group(group)
         if group_types is None:

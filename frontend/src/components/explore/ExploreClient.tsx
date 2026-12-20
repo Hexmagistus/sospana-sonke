@@ -55,6 +55,22 @@ const CATEGORIES = [
   { id: "jse", label: "Listed & private" },
 ];
 
+// Map an explorer category chip to the right /companies filter. Only the four
+// real backend groups (universities, colleges, hospitals, ngos, government) may
+// be sent as `group`; SOE and listed/private are source_type filters instead.
+// Sending an unknown group returns 422, which is why those chips showed zero.
+function applyCategory(params: URLSearchParams, category: string) {
+  if (!category) return;
+  switch (category) {
+    case "government": params.set("group", "government"); break;
+    case "university": params.set("group", "universities"); break;
+    case "college": params.set("group", "colleges"); break;
+    case "soe": params.set("source_type", "SOE"); break;
+    case "jse": params.set("source_type", "JSE,PRIVATE"); break;
+    default: params.set("group", category);
+  }
+}
+
 type Employer = {
   company_name: string;
   source_type: string;
@@ -82,7 +98,7 @@ function CountryNode({ c, api, category, preEmployers }: { c: { name: string; co
     setLoading(true);
     try {
       const params = new URLSearchParams({ country: c.name, limit: "60" });
-      if (category) params.set("group", category);
+      applyCategory(params, category);
       const res = await fetch(`${api}/companies?${params.toString()}`, { headers: { Accept: "application/json" } });
       const data = res.ok ? await res.json() : [];
       const rows: Employer[] = Array.isArray(data) ? data : data.companies || data.items || [];
@@ -103,7 +119,7 @@ function CountryNode({ c, api, category, preEmployers }: { c: { name: string; co
     setLoadingMore(true);
     try {
       const params = new URLSearchParams({ country: c.name, limit: "60", offset: String(emp.length) });
-      if (category) params.set("group", category);
+      applyCategory(params, category);
       const res = await fetch(`${api}/companies?${params.toString()}`, { headers: { Accept: "application/json" } });
       const data = res.ok ? await res.json() : [];
       const rows: Employer[] = Array.isArray(data) ? data : data.companies || data.items || [];
@@ -280,7 +296,7 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
     setEmpDone(false);
     try {
       const params = new URLSearchParams({ country: name, limit: "60" });
-      if (cat) params.set("group", cat);
+      applyCategory(params, cat);
       const res = await fetch(`${API}/companies?${params.toString()}`, { headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
@@ -302,7 +318,7 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
     setLoadingMoreEmp(true);
     try {
       const params = new URLSearchParams({ country: selected, limit: "60", offset: String(employers.length) });
-      if (category) params.set("group", category);
+      applyCategory(params, category);
       const res = await fetch(`${API}/companies?${params.toString()}`, { headers: { Accept: "application/json" } });
       const data = res.ok ? await res.json() : [];
       const rows: Employer[] = Array.isArray(data) ? data : data.companies || data.items || [];
@@ -675,7 +691,7 @@ export default function ExploreClient({ group }: { group?: GroupName } = {}) {
           </div>
           <div className="ss-cp-actions">
             <span className="ss-muted">
-              Showing {employers ? employers.length : 0} of {selCount} employer{selCount === 1 ? "" : "s"}
+              Showing {employers ? employers.length : 0}{!category ? ` of ${selCount}` : ""} employers
               {employers && employers.reduce((s, e) => s + (e.open_vacancies || 0), 0) > 0
                 ? ` — ${employers.reduce((s, e) => s + (e.open_vacancies || 0), 0)} open so far`
                 : ""}
