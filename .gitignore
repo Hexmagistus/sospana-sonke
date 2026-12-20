@@ -40,3 +40,6 @@ frontend-src.tgz.del-*
 # local launchpad snapshot/scratch (not part of the app)
 Sospana-Application-Launchpad.html
 launchpad-data.json
+
+# local scratch, never commit
+_to_delete/
