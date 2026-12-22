@@ -1,5 +1,5 @@
 {
-  "_comment": "Vacancies entered by hand for employers the scraper can't reach (e.g. eRecruit/WAF-blocked sites). Copy roles straight off the employer's live careers page. Each employer maps to a list of roles. Remove a role when it closes; the next deploy closes it on the site. Dates are YYYY-MM-DD.",
+  "_comment": "Vacancies entered by hand for employers the scraper can't reach (eRecruit/WAF-blocked sites). Copy roles off the employer's live careers page. Each employer maps to a list of roles. Remove a role when it closes; the next deploy closes it on the site. Dates are YYYY-MM-DD. Employer name must match the directory exactly.",
   "Rand Water": [
     {
       "title": "Quantity Surveyor x4 (Fixed Term Contract, N-Band)",
@@ -24,6 +24,736 @@
       "location": "Glenvista, Gauteng",
       "closing_date": "2026-12-22",
       "url": "https://randwater.erecruit.co/candidateapp/jobs/browse"
+    }
+  ],
+  "Boxer Retail": [
+    {
+      "title": "Admin Clerk - Airport Industria, Cape Town",
+      "location": "Cape Town",
+      "closing_date": "2027-01-05",
+      "url": "https://boxer.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Complaints Officer",
+      "location": "Westville",
+      "closing_date": "2027-01-04",
+      "url": "https://boxer.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Property Manager",
+      "location": "Westville",
+      "closing_date": "2027-01-04",
+      "url": "https://boxer.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "HOD: Retail Media",
+      "location": "Westville",
+      "closing_date": "2026-12-29",
+      "url": "https://boxer.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Lead Strategist",
+      "location": "Westville",
+      "closing_date": "2026-12-29",
+      "url": "https://boxer.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Investment & Trading Manager",
+      "location": "Westville",
+      "closing_date": "2026-12-29",
+      "url": "https://boxer.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Facility Manager",
+      "location": "Benoni",
+      "closing_date": "2027-01-01",
+      "url": "https://boxer.erecruit.co/candidateapp/jobs/browse"
+    }
+  ],
+  "Coronation Fund Managers": [
+    {
+      "title": "Senior Internal Auditor (Fixed-Term Contract)",
+      "location": "Cape Town",
+      "closing_date": "2027-01-12",
+      "url": "https://coronation.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Equity Trader",
+      "location": "Cape Town",
+      "closing_date": "2027-02-28",
+      "url": "https://coronation.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Client Relationship Manager",
+      "location": "Windhoek",
+      "closing_date": "2027-01-31",
+      "url": "https://coronation.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Portfolio Implementation Graduate",
+      "location": "Cape Town",
+      "closing_date": "2027-01-31",
+      "url": "https://coronation.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Client Excellence Graduate 2027",
+      "location": "Cape Town",
+      "closing_date": "2027-01-31",
+      "url": "https://coronation.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Fund Operations Assistant Manager",
+      "location": "Dublin",
+      "closing_date": "2027-03-31",
+      "url": "https://coronation.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Compliance Officer",
+      "location": "Claremont, Cape Town",
+      "closing_date": "2027-02-26",
+      "url": "https://coronation.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Institutional Commercial & Client Solutions Manager",
+      "location": "Cape Town",
+      "closing_date": "2026-12-31",
+      "url": "https://coronation.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Client Fund Manager",
+      "location": "Cape Town",
+      "closing_date": "2026-12-31",
+      "url": "https://coronation.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Digital Content & Channel Specialist",
+      "location": "Cape Town",
+      "closing_date": "2027-02-26",
+      "url": "https://coronation.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Personal Investments Product Manager",
+      "location": "Cape Town",
+      "closing_date": "2027-02-26",
+      "url": "https://coronation.erecruit.co/candidateapp/jobs/browse"
+    }
+  ],
+  "Exxaro Resources": [
+    {
+      "title": "Specialist, Public Relations and Media",
+      "location": "Centurion",
+      "closing_date": "2026-12-22",
+      "url": "https://exxaro.erecruit.co/candidateapp/jobs/browse"
+    }
+  ],
+  "Momentum Group": [
+    {
+      "title": "Legal Internship - Momentum Insure",
+      "location": "Centurion",
+      "closing_date": "2027-01-04",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Sales Manager - Sandton",
+      "location": "Sandton",
+      "closing_date": "2027-01-10",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "dot net Application Developer",
+      "location": "Centurion / Cape Town / Port Elizabeth / Durban",
+      "closing_date": "2026-12-25",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Payroll Administrator",
+      "location": "Centurion",
+      "closing_date": "2027-01-04",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Incident Manager",
+      "location": "Centurion",
+      "closing_date": "2027-01-11",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Actuarial Manager",
+      "location": "Cape Town",
+      "closing_date": "2027-01-15",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "CEO: Momentum Distribution Services",
+      "location": "Centurion",
+      "closing_date": "2026-12-30",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Head of Key Accounts",
+      "location": "Centurion",
+      "closing_date": "2027-01-15",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Momentum Life Ignite Learnership Opportunity - People with Disabilities",
+      "location": "Centurion",
+      "closing_date": "2026-12-22",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Healthcare Benefits Advisor Learnership - Talent Pool",
+      "location": "Durban or Centurion",
+      "closing_date": "2026-12-31",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Talent pool: Machine Learning Engineer",
+      "location": "Cape Town - Bellville",
+      "closing_date": "2027-01-31",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Client Care Administrator",
+      "location": "Sandton",
+      "closing_date": "2026-12-22",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Talent Pool: Business Analyst",
+      "location": "Centurion",
+      "closing_date": "2027-01-01",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Short-Term Insurance Adviser - Plettenberg Bay",
+      "location": "Plettenberg Bay",
+      "closing_date": "2027-01-07",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Short-Term Insurance Adviser - Sandton",
+      "location": "Sandton",
+      "closing_date": "2027-01-08",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Short-Term Insurance Adviser - George",
+      "location": "George",
+      "closing_date": "2027-01-07",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Short-Term Insurance Adviser - East London",
+      "location": "East London",
+      "closing_date": "2027-01-07",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Short-Term Insurance Adviser - Port Elizabeth",
+      "location": "Port Elizabeth",
+      "closing_date": "2027-01-07",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Short-Term Insurance Adviser - Cape Town",
+      "location": "Cape Town",
+      "closing_date": "2027-01-07",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Short-Term Insurance Adviser - Centurion",
+      "location": "Centurion",
+      "closing_date": "2027-01-07",
+      "url": "https://momentum.erecruit.co/candidateapp/jobs/browse"
+    }
+  ],
+  "RCL Foods": [
+    {
+      "title": "Diesel Mechanic - Pietermaritzburg",
+      "location": "Pietermaritzburg",
+      "closing_date": "2026-12-31",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "National Account Manager",
+      "location": "Westville",
+      "closing_date": "2027-01-05",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Production Manager",
+      "location": "Komati",
+      "closing_date": "2027-01-14",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Inbound Grain Supply Coordinator",
+      "location": "Randfontein",
+      "closing_date": "2027-01-07",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Inbound Grain Supply Coordinator (Fixed Term Contract)",
+      "location": "Randfontein",
+      "closing_date": "2027-01-07",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Outlet Controller",
+      "location": "Pretoria West",
+      "closing_date": "2027-01-20",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Production Controller",
+      "location": "Pretoria",
+      "closing_date": "2027-01-08",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Communications And Marketing Co-Ordinator",
+      "location": "Westville",
+      "closing_date": "2027-01-20",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Strategic Sourcing Manager (Packaging)",
+      "location": "Westville",
+      "closing_date": "2027-01-17",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Production Team Leader",
+      "location": "Durban",
+      "closing_date": "2026-12-25",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Management Accountant (PIES)",
+      "location": "Krugersdorp",
+      "closing_date": "2027-01-10",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Stock Allocations Planner",
+      "location": "Krugersdorp",
+      "closing_date": "2027-01-04",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Procurement Manager (Pipeline)",
+      "location": "Pretoria West",
+      "closing_date": "2027-01-11",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Production Shift Manager",
+      "location": "Boksburg",
+      "closing_date": "2027-01-04",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Maintenance Manager",
+      "location": "Benoni",
+      "closing_date": "2026-12-25",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Millwright - Durban",
+      "location": "Durban",
+      "closing_date": "2026-12-24",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Brand Consultant",
+      "location": "Westrand",
+      "closing_date": "2027-01-13",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Management Accountant: (Reporting)",
+      "location": "Pretoria",
+      "closing_date": "2027-01-03",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "HR Practitioner (Randfontein)",
+      "location": "Randfontein",
+      "closing_date": "2027-01-13",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Quality Assurance Technologist (Molteno)",
+      "location": "Molteno",
+      "closing_date": "2027-01-17",
+      "url": "https://rcl.erecruit.co/candidateapp/jobs/browse"
+    }
+  ],
+  "Shoprite Holdings": [
+    {
+      "title": "People Delivery Specialist - Transrite Basson Park",
+      "location": "Cape Town",
+      "closing_date": "2027-01-08",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Pharmacy Sales Assistant",
+      "location": "Helderberg",
+      "closing_date": "2026-12-30",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Frontshop Controller",
+      "location": "Helderberg",
+      "closing_date": "2026-12-29",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Stock Controller",
+      "location": "Helderberg",
+      "closing_date": "2026-12-29",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Assistant Branch Manager",
+      "location": "Helderberg",
+      "closing_date": "2026-12-29",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Branch Manager",
+      "location": "Helderberg",
+      "closing_date": "2026-12-29",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Stock Controller",
+      "location": "Stikland, Cape Town",
+      "closing_date": "2026-12-30",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Assistant Designate Manager",
+      "location": "Witbank",
+      "closing_date": "2026-12-26",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Fleet Controller",
+      "location": "Pretoria",
+      "closing_date": "2026-12-26",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Pharmacist Outbound Manager",
+      "location": "Centurion, Pretoria",
+      "closing_date": "2026-12-25",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Stock Replenisher",
+      "location": "Pretoria",
+      "closing_date": "2026-12-25",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Despatch Controller",
+      "location": "Stikland, Cape Town",
+      "closing_date": "2026-12-27",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Trainee Manager",
+      "location": "Botshabelo / Virginia / Henneman / Clocolan / Senekal / Marquard",
+      "closing_date": "2026-12-24",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Area Manager",
+      "location": "Centurion",
+      "closing_date": "2026-12-24",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Area Manager",
+      "location": "Cape Town",
+      "closing_date": "2026-12-24",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Customer Service Clerk",
+      "location": "Thabazimbi",
+      "closing_date": "2026-12-22",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Analytics Engineer I",
+      "location": "Cape Town, Brackenfell",
+      "closing_date": "2026-12-30",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Trading Manager (Meat Markets/Butchery)",
+      "location": "Maputo",
+      "closing_date": "2027-01-08",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Compliance Officer",
+      "location": "Brackenfell, Cape Town",
+      "closing_date": "2026-12-22",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Merch and Content Quality Specialist",
+      "location": "Brackenfell",
+      "closing_date": "2026-12-23",
+      "url": "https://shoprite.erecruit.co/candidateapp/jobs/browse"
+    }
+  ],
+  "Truworths": [
+    {
+      "title": "Machine Mechanic",
+      "location": "Epping",
+      "closing_date": "2027-01-12",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Assistant Financial Accountant",
+      "location": "Cape Town",
+      "closing_date": "2026-12-31",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Finance Supervisor - Expense Creditors",
+      "location": "Cape Town",
+      "closing_date": "2026-12-31",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Store Stockroom Clerk - Truworths Cape Gate",
+      "location": "Cape Town",
+      "closing_date": "2026-12-31",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Store Manager - Truworths Bellville",
+      "location": "Cape Town",
+      "closing_date": "2026-12-31",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Debt Collector",
+      "location": "Cape Town",
+      "closing_date": "2027-01-06",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Facilities Handyperson (Plumbing)",
+      "location": "Cape Town",
+      "closing_date": "2026-12-31",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Store Administration Manager - Truworths Gateway Mall",
+      "location": "Durban",
+      "closing_date": "2027-01-06",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Buyer",
+      "location": "Cape Town",
+      "closing_date": "2026-12-31",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "IT Systems Administrator",
+      "location": "Cape Town",
+      "closing_date": "2027-01-08",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Graphic Designer",
+      "location": "Cape Town",
+      "closing_date": "2026-12-31",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Field Auditor (Pretoria)",
+      "location": "Pretoria",
+      "closing_date": "2027-01-08",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Planner",
+      "location": "Cape Town",
+      "closing_date": "2026-12-31",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Field Auditor",
+      "location": "Cape Town",
+      "closing_date": "2027-01-08",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Trainee Sourcing Coordinator",
+      "location": "Cape Town",
+      "closing_date": "2026-12-31",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Cosmetic Consultant - Lancome - Truworths Somerset Mall",
+      "location": "Cape Town",
+      "closing_date": "2026-12-31",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Properties Financial Accountant",
+      "location": "Cape Town",
+      "closing_date": "2026-12-31",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Properties Manager",
+      "location": "Cape Town",
+      "closing_date": "2026-12-31",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Logistics Clerk",
+      "location": "Cape Town",
+      "closing_date": "2026-12-31",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Garment Quality Auditor (Durban)",
+      "location": "Durban",
+      "closing_date": "2027-01-07",
+      "url": "https://truworths.erecruit.co/candidateapp/jobs/browse"
+    }
+  ],
+  "Development Bank of Southern Africa (DBSA)": [
+    {
+      "title": "Sustainability Planning & Reporting Specialist",
+      "location": "Midrand",
+      "closing_date": "2026-12-23",
+      "url": "https://dbsa.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Analyst: Stakeholder Relationship Management",
+      "location": "Midrand",
+      "closing_date": "2026-12-23",
+      "url": "https://dbsa.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Sector Marketing Specialist (Business Partnering)",
+      "location": "Midrand",
+      "closing_date": "2026-12-23",
+      "url": "https://dbsa.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Fund Management Specialist",
+      "location": "Midrand",
+      "closing_date": "2027-01-08",
+      "url": "https://dbsa.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Operations Specialist x2",
+      "location": "Midrand",
+      "closing_date": "2027-01-08",
+      "url": "https://dbsa.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Head: Programme Operations",
+      "location": "Midrand",
+      "closing_date": "2027-01-08",
+      "url": "https://dbsa.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Principal Fund Management Specialist",
+      "location": "Midrand",
+      "closing_date": "2027-01-08",
+      "url": "https://dbsa.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Senior Investments Officer",
+      "location": "Midrand",
+      "closing_date": "2027-01-01",
+      "url": "https://dbsa.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Principal Investment Officer: Project Finance",
+      "location": "Midrand",
+      "closing_date": "2026-12-22",
+      "url": "https://dbsa.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Programme Manager: Non-Revenue Water (FTC until 09 May 2032)",
+      "location": "Midrand",
+      "closing_date": "2027-01-11",
+      "url": "https://dbsa.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Process Engineer",
+      "location": "Midrand",
+      "closing_date": "2027-01-13",
+      "url": "https://dbsa.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Solution (ICT) Architect",
+      "location": "Midrand",
+      "closing_date": "2027-01-13",
+      "url": "https://dbsa.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Business Architect",
+      "location": "Midrand",
+      "closing_date": "2027-01-13",
+      "url": "https://dbsa.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Technical Specialist: Transport & Logistics",
+      "location": "Midrand",
+      "closing_date": "2027-01-06",
+      "url": "https://dbsa.erecruit.co/candidateapp/jobs/browse"
+    }
+  ],
+  "South African Airways (SAA)": [
+    {
+      "title": "Re-advert: Specialist Applications (Amadeus PSS)",
+      "location": "Kempton Park",
+      "closing_date": "2026-12-27",
+      "url": "https://flysaa.erecruit.co/candidateapp/jobs/browse"
+    }
+  ],
+  "City of Windhoek Namibia": [
+    {
+      "title": "Temporary Fixed Term Contract Administrator: Mass Illegal Wiring Removal",
+      "location": "Windhoek",
+      "closing_date": "2026-12-23",
+      "url": "https://cityofwindhoek.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Temporary Fixed Term Contract Electrician: Mass Illegal Wiring Removal",
+      "location": "Windhoek",
+      "closing_date": "2026-12-23",
+      "url": "https://cityofwindhoek.erecruit.co/candidateapp/jobs/browse"
+    }
+  ],
+  "TB HIV Care": [
+    {
+      "title": "Social Worker x2 eThekwini",
+      "location": "eThekwini",
+      "closing_date": "2026-12-31",
+      "url": "https://tbhivcare.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Peer Educator (MSM)",
+      "location": "Mthatha",
+      "closing_date": "2026-12-23",
+      "url": "https://tbhivcare.erecruit.co/candidateapp/jobs/browse"
     }
   ]
 }

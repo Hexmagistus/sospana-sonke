@@ -116,10 +116,11 @@ def import_manual_vacancies(db: Session) -> dict:
             title = str(item["title"]).strip()[:300]
             if not title:
                 continue
-            ext = "manual:" + _slug(title)[:120]
-            seen.add(ext)
             location = (str(item.get("location")).strip()[:200]
                         if item.get("location") else None)
+            # Include location so same-title roles in different towns stay distinct.
+            ext = "manual:" + _slug(f"{title}|{location or ''}")[:200]
+            seen.add(ext)
             closing = _parse_date(item.get("closing_date"))
             url = (item.get("url") or company.careers_url) or None
 
