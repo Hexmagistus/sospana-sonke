@@ -1,0 +1,29 @@
+{
+  "_comment": "Vacancies entered by hand for employers the scraper can't reach (e.g. eRecruit/WAF-blocked sites). Copy roles straight off the employer's live careers page. Each employer maps to a list of roles. Remove a role when it closes; the next deploy closes it on the site. Dates are YYYY-MM-DD.",
+  "Rand Water": [
+    {
+      "title": "Quantity Surveyor x4 (Fixed Term Contract, N-Band)",
+      "location": "Glenvista, Gauteng",
+      "closing_date": "2026-12-31",
+      "url": "https://randwater.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Document Management Coordinator x2 (Fixed Term Contract, M-Band)",
+      "location": "Glenvista, Gauteng",
+      "closing_date": "2026-12-31",
+      "url": "https://randwater.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Process Control Assistant: Lime (I Hay band) - Shift Work",
+      "location": "Three Rivers East, Vereeniging, Gauteng",
+      "closing_date": "2026-12-28",
+      "url": "https://randwater.erecruit.co/candidateapp/jobs/browse"
+    },
+    {
+      "title": "Corporate Compliance Officer x3",
+      "location": "Glenvista, Gauteng",
+      "closing_date": "2026-12-22",
+      "url": "https://randwater.erecruit.co/candidateapp/jobs/browse"
+    }
+  ]
+}

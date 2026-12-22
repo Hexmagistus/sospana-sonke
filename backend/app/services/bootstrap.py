@@ -92,6 +92,15 @@ def bootstrap(db: Session) -> None:
 
     _retire_withdrawn_rows(db)
 
+    # Import hand-entered vacancies for employers the scraper can't reach
+    # (e.g. WAF-blocked eRecruit sites). Idempotent; runs on every boot/deploy.
+    try:
+        from app.services.manual_vacancies import import_manual_vacancies
+        import_manual_vacancies(db)
+    except Exception:
+        logger.exception("Manual vacancies import failed; continuing without it")
+        db.rollback()
+
     if settings.ADMIN_EMAIL and settings.ADMIN_PASSWORD:
         email = settings.ADMIN_EMAIL.lower()
         if not db.query(User).filter(User.email == email).first():
